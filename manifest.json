@@ -1,0 +1,19 @@
+{
+  "name": "JUST HOLD",
+  "short_name": "JUST HOLD",
+  "description": "100% offline calisthenics progressions, hands-free voice countdowns & tendon recovery built in Jamaica.",
+  "start_url": "/app.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#0b0f19",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

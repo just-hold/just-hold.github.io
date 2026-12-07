@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0d1015">
+  <title>JUST HOLD — Master Your Bodyweight</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%230d1015'/%3E%3Cpolygon points='60,12 104,37 104,83 60,108 16,83 16,37' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M53 31 V72 L34 61 V51 L43 56 V36 Z M67 31 L86 42 V78 L77 83 V64 H67 V89 L59 93 V35 Z M67 42 V56 H77 V47 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0d1015;
+      --surface: #151922;
+      --surface2: #1e2330;
+      --border: #2a3140;
+      --text: #f4f6fa;
+      --muted: #8f9bb0;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.42);
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --warm: #f59e0b;
+      --warm-bg: rgba(245, 158, 11, 0.14);
+      --warm-border: rgba(245, 158, 11, 0.45);
+      --main: #3b82f6;
+      --main-bg: rgba(59, 130, 246, 0.14);
+      --main-border: rgba(59, 130, 246, 0.45);
+      --cool: #10b981;
+      --cool-bg: rgba(16, 185, 129, 0.14);
+      --cool-border: rgba(16, 185, 129, 0.45);
+      --danger: #ef4444;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    body.light {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface2: #eef2f7;
+      --border: #d8e0ec;
+      --text: #111827;
+      --muted: #5b6578;
+      --accent: #2563eb;
+      --accent-glow: rgba(37, 99, 235, 0.25);
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --warm: #d97706;
+      --warm-bg: rgba(245, 158, 11, 0.12);
+      --warm-border: rgba(217, 119, 6, 0.45);
+      --main: #2563eb;
+      --main-bg: rgba(37, 99, 235, 0.1);
+      --main-border: rgba(37, 99, 235, 0.45);
+      --cool: #059669;
+      --cool-bg: rgba(16, 185, 129, 0.12);
+      --cool-border: rgba(5, 150, 105, 0.45);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 94px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header & Hexagonal JH Shield */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(21, 25, 34, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    body.light header {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+    }
+
+    .brand-copy {
+      font-size: 0.65rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ui-svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .ui-svg-sm { width: 13px; height: 13px; flex-shrink: 0; }
+
+    /* Container & Cards */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-banner {
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      border-left: 3px solid var(--accent);
+    }
+
+    .intro-banner h2 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .intro-banner p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .muted-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Selection Pills */
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.18);
+    }
+
+        .pill-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .rec-badge {
+      font-size: 0.56rem;
+      letter-spacing: 0.03em;
+      background: var(--warm-bg);
+      color: var(--warm);
+      border: 1px solid var(--warm-border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+      line-height: 1.25;
+      max-width: 100%;
+    }
+
+
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px var(--accent-glow);
+      margin-top: 6px;
+    }
+
+        /* Day / Module Tabs */
+    
+     .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 9px 4px;
+      min-height: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .day-tab-top {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .day-tab-sub {
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.15;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .day-tab.active .day-tab-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+
+    /* Ad-Inspired Glowing Capsule Phase Bars & Cards */
+    .phase-overview {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .phase-capsule {
+      position: relative;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .phase-capsule-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      border-radius: 9px;
+      transition: width 0.35s ease;
+      z-index: 1;
+    }
+
+    .phase-capsule span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cap-warm { border-color: var(--warm-border); color: #fff; }
+    .cap-warm .phase-capsule-fill { background: linear-gradient(90deg, #b45309, #f59e0b); box-shadow: 0 0 14px rgba(245, 158, 11, 0.45); }
+
+    .cap-main { border-color: var(--main-border); color: #fff; }
+    .cap-main .phase-capsule-fill { background: linear-gradient(90deg, #1d4ed8, #3b82f6); box-shadow: 0 0 14px rgba(59, 130, 246, 0.45); }
+
+    .cap-cool { border-color: var(--cool-border); color: #fff; }
+    .cap-cool .phase-capsule-fill { background: linear-gradient(90deg, #047857, #10b981); box-shadow: 0 0 14px rgba(16, 185, 129, 0.45); }
+
+    body.light .phase-capsule { color: #111827; }
+
+    .phase-card {
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+    }
+
+    .phase-warm { background: var(--warm-bg); border-color: var(--warm-border); }
+    .phase-main { background: var(--main-bg); border-color: var(--main-border); }
+    .phase-cool { background: var(--cool-bg); border-color: var(--cool-border); }
+
+    .phase-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .phase-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .phase-count {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .phase-warm .phase-title { color: var(--warm); }
+    .phase-main .phase-title { color: var(--main); }
+        .phase-cool .phase-title { color: var(--cool); }
+
+    .ex-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ex-item:last-child { margin-bottom: 0; }
+    .ex-item.done { opacity: 0.58; }
+
+    .ex-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ex-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border);
+      background: var(--surface2);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .ex-check.checked {
+      background: var(--cool);
+      border-color: var(--cool);
+    }
+
+    .ex-name { font-size: 0.88rem; font-weight: 700; }
+    .ex-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .ex-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-btn.go {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 2px 10px var(--accent-glow);
+    }
+
+    .timer-float {
+      position: fixed;
+      top: 68px;
+      right: 12px;
+      z-index: 60;
+      width: 204px;
+      background: rgba(21, 25, 34, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--accent);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 22px var(--accent-glow);
+      display: none;
+      text-align: center;
+    }
+
+    body.light .timer-float {
+      background: rgba(255, 255, 255, 0.97);
+    }
+
+    .timer-float.show { display: block; }
+
+    .timer-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 6px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 102px;
+      height: 102px;
+      margin: 0 auto 8px;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 102px;
+      height: 102px;
+      filter: drop-shadow(0 0 6px var(--accent-glow));
+    }
+
+    .ring-ticks-bg {
+      fill: none;
+      stroke: var(--surface2);
+      stroke-width: 7;
+      stroke-dasharray: 2.6 4.0;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 7;
+      stroke-linecap: butt;
+      transition: stroke-dashoffset 0.35s linear, stroke 0.2s;
+    }
+
+    .ring-time {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.32rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ring-sub {
+      font-size: 0.6rem;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .t-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .t-btn.pause {
+      background: var(--warm-bg);
+      border-color: var(--warm-border);
+      color: var(--warm);
+    }
+
+    .t-btn.quit {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: var(--danger);
+    }
+
+    .sound-pill {
+      width: 100%;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 5px 6px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 10px 12px;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .nav-svg { width: 18px; height: 18px; }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show { display: flex; }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-header h3 { font-size: 1rem; font-weight: 800; }
+
+    .modal-body-text {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .log-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .log-input {
+      flex: 1;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+    }
+
+    .log-input.short { max-width: 115px; }
+
+    .log-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 11px;
+      background: var(--surface2);
+      border-radius: 10px;
+      margin-top: 6px;
+      font-size: 0.82rem;
+    }
+
+    .log-val { color: var(--accent); font-weight: 800; }
+/* Hide Netlify Drop drawer/badge so bottom nav buttons are never covered */
+[data-netlify-deploy-id],
+[id*="netlify"],
+[class*="netlify"],
+iframe[src*="netlify"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
+/* Stack Skill, Result, and Save cleanly in their own full-width rows */
+.log-row,
+.pb-form,
+.pb-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+#progView input,
+.log-row input,
+.pb-form input,
+.pb-row input,
+.log-row button,
+.pb-form button,
+.pb-row button {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
+}
+/* 1-2-2 Grid: Pause full-width | Prev + Reset | Next + Quit | Audio full-width */
+.timer-controls {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 7px !important;
+  width: 100% !important;
+  margin-bottom: 8px !important;
+}
+#pauseBtn {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  padding: 9px 12px !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  justify-content: center !important;
+}
+.timer-controls .t-btn {
+  width: 100% !important;
+  min-width: 0 !important;
+  border-radius: 10px !important;
+  padding: 8px 6px !important;
+  font-size: 0.78rem !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+  justify-content: center !important;
+}
+#soundBtn {
+  width: 100% !important;
+  border-radius: 10px !important;
+  justify-content: center !important;
+}
+.timer-controls .t-btn.next {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  color: #10b981 !important;
+  font-weight: 700 !important;
+}
+
+</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+
+</head>
+
+  
+
+<body>
+
+<header>
+  <div class="brand-wrap">
+            <svg class="brand-logo" viewBox="0 0 120 120" aria-label="JH Monogram Logo">
+      <path d="M57 12 L18 34.5 V49 L44 34 V82 L31 74.5 V62 L18 69.5 V85.5 L57 108 Z" fill="var(--text)"/>
+      <path d="M63 12 L76 19.5 V49 L89 56.5 V27 L102 34.5 V85.5 L89 93 V71.5 L76 64 V100.5 L63 108 Z" fill="var(--text)"/>
+    </svg>
+
+    <div>
+      <div class="brand-title-row">
+        <span class="brand-name">JUST HOLD</span>
+        <span class="brand-copy">&copy; 2026 JUST HOLD</span>
+      </div>
+      <div class="brand-sub" id="hdrSummary">Week 1 &bull; Skill Builder &bull; Beginner</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn" onclick="openAbout()">
+      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>About</span>
+    </button>
+    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Toggle Theme">
+      <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="timer-float" id="timerFloat">
+  <div class="timer-label" id="timerExName">Hold Timer</div>
+  <div class="ring-wrap">
+    <svg viewBox="0 0 100 100">
+      <circle class="ring-ticks-bg" cx="50" cy="50" r="42"/>
+      <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="0"/>
+    </svg>
+    <div class="ring-time">
+      <span id="timerDigits">00:00</span>
+      <span class="ring-sub" id="timerPhaseLbl">READY</span>
+    </div>
+  </div>
+  <div class="timer-controls">
+  <button class="t-btn pause" id="pauseBtn" onclick="togglePause()">Pause</button>
+  <button class="t-btn" onclick="skipToPrevStep()">&laquo; Prev</button>
+  <button class="t-btn" onclick="restartTimer()">Reset</button>
+  <button class="t-btn next" onclick="skipToNextStep()">Next &raquo;</button>
+  <button class="t-btn quit" onclick="quitTimer()">Quit</button>
+</div>
+
+  <button class="sound-pill" id="soundBtn" onclick="cycleSound()">
+    <svg class="ui-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    <span id="soundLbl">Audio: Voice + Beep</span>
+  </button>
+</div>
+
+<main class="container">
+  <section class="view active" id="view-setup">
+    <div class="card intro-banner">
+      <h2>Master Your Bodyweight</h2>
+      <p>Progressive calisthenics &amp; static strength built around peak-energy skill sequencing, tendon-safe warm-ups, supplementary conditioning, and a strict &ldquo;Zero Ugly Reps&rdquo; standard.
+ </p>
+    </div>
+
+    <div class="card">
+      <div class="section-label"><span>1. Training Tier</span></div>
+      <div class="pill-grid" id="tierGrid">
+        <div class="pill" data-val="foundation" onclick="setTier('foundation')">
+          <div class="pill-title">Tier 1: Foundation</div>
+          <div class="pill-desc">Joint &amp; tendon base (Push, Pull, Core, Legs)</div>
+        </div>
+        <div class="pill active" data-val="skills" onclick="setTier('skills')">
+          <div class="pill-title">Tier 2: Skill Builder</div>
+          <div class="pill-desc">Unlock ladders across 6 skill families</div>
+        </div>
+        <div class="pill" data-val="elite" onclick="setTier('elite')">
+          <div class="pill-title">Tier 3: Elite Mode</div>
+          <div class="pill-desc">Fresh-CNS apex skills, Renfo &amp; Zero Ugly Reps</div>
+        </div>
+        <div class="pill" data-val="recovery" onclick="setTier('recovery')">
+          <div class="pill-title">Tier 4: Recovery Mode</div>
+          <div class="pill-desc">Return-to-skill rehab &amp; tendon rebuilding</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="skillPickerCard">
+      <div class="section-label">
+        <span>2. Skill Builder (Pick 1 or 2)</span>
+        <span id="skillCountLbl">2 Selected (1–2)</span>
+      </div>
+      <div class="pill-grid" id="skillGrid">
+        <div class="pill active" data-skill="handstand" onclick="toggleSkill('handstand')">
+          <div class="pill-title">2A. Handstand</div>
+          <div class="pill-desc">Balance &amp; overhead alignment</div>
+        </div>
+        <div class="pill" data-skill="hspu" onclick="toggleSkill('hspu')">
+          <div class="pill-title">2B. Handstand Push-Up</div>
+          <div class="pill-desc">Vertical bent-arm pressing power</div>
+        </div>
+        <div class="pill" data-skill="press" onclick="toggleSkill('press')">
+          <div class="pill-title">2C. Handstand Press</div>
+          <div class="pill-desc">Straight-arm compression &amp; float</div>
+        </div>
+        <div class="pill active" data-skill="planche" onclick="toggleSkill('planche')">
+          <div class="pill-title">2D. Planche</div>
+          <div class="pill-desc">Symmetrical straight-arm push</div>
+        </div>
+        <div class="pill" data-skill="frontlever" onclick="toggleSkill('frontlever')">
+          <div class="pill-title">2E. Front Lever</div>
+          <div class="pill-desc">Horizontal straight-arm pull</div>
+        </div>
+        <div class="pill" data-skill="muscleup" onclick="toggleSkill('muscleup')">
+          <div class="pill-title">2F. Muscle-Up</div>
+          <div class="pill-desc">Symmetrical bar or ring turnover</div>
+        </div>
+      </div>
+      <p class="muted-note" style="margin-top:10px;margin-bottom:0;">
+        <strong>Note for First-Timers:</strong> Handstand is a great recommendation because overhead balance builds shoulder stability, scapular control, and wrist strength that carry over into all other skills—or train any 1–2 skills you prefer.
+      </p>
+    </div>
+
+
+    <div class="card" id="levelPickerCard">
+      <div class="section-label"><span>3. Unlock Ladder Stage</span></div>
+      <div class="pill-grid" id="levelGrid">
+        <div class="pill active" data-val="beginner" onclick="setLevel('beginner')">
+          <div class="pill-title">Beginner</div>
+          <div class="pill-desc">Base form, pike &amp; tuck prep</div>
+        </div>
+        <div class="pill" data-val="intermediate" onclick="setLevel('intermediate')">
+          <div class="pill-title">Intermediate</div>
+          <div class="pill-desc">Wall pulls, negatives &amp; Adv. Tuck</div>
+        </div>
+        <div class="pill" data-val="advanced" onclick="setLevel('advanced')">
+          <div class="pill-title">Advanced</div>
+          <div class="pill-desc">Full skill unlock benchmarks</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="elitePickerCard">
+      <div class="section-label"><span>2. Elite Apex Focus (Pick 1–2)</span><span id="eliteCountLbl">1 Selected</span></div>
+      <div class="pill-grid" id="eliteGrid">
+        <div class="pill active" data-elite="fullplanche" onclick="toggleElite('fullplanche')">
+          <div class="pill-title">3A. Full Planche</div>
+          <div class="pill-desc">Bodyweight hold, press &amp; push-up</div>
+        </div>
+        <div class="pill" data-elite="maltese" onclick="toggleElite('maltese')">
+          <div class="pill-title">3B. Maltese</div>
+          <div class="pill-desc">Wide-arm straight-arm mastery</div>
+        </div>
+        <div class="pill" data-elite="oahs" onclick="toggleElite('oahs')">
+          <div class="pill-title">3C. One Arm Handstand</div>
+          <div class="pill-desc">Unilateral balance &amp; weight shifts</div>
+        </div>
+        <div class="pill" data-elite="elitefl" onclick="toggleElite('elitefl')">
+          <div class="pill-title">3D. Front Lever</div>
+          <div class="pill-desc">Full holds, pulls, rows &amp; dragon flags</div>
+        </div>
+        <div class="pill" data-elite="hspu90" onclick="toggleElite('hspu90')">
+          <div class="pill-title">3E. 90&deg; HSPU</div>
+          <div class="pill-desc">Bent-arm planche to handstand press</div>
+        </div>
+        <div class="pill" data-elite="hefesto" onclick="toggleElite('hefesto')">
+          <div class="pill-title">3F. Hefesto</div>
+          <div class="pill-desc">Supinated bicep &amp; posterior curl</div>
+        </div>
+        <div class="pill" data-elite="oap" onclick="toggleElite('oap')">
+          <div class="pill-title">3G. One Arm Pull-Up</div>
+          <div class="pill-desc">Strict unilateral pull &amp; lock-offs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label"><span>4. 4-Week Progressive Overload</span></div>
+      <div class="pill-grid" id="weekGrid">
+        <div class="pill active" data-val="1" onclick="setWeek(1)">
+          <div class="pill-title">Week 1 (Base)</div>
+          <div class="pill-desc">+0s hold &bull; Baseline alignment</div>
+        </div>
+        <div class="pill" data-val="2" onclick="setWeek(2)">
+          <div class="pill-title">Week 2 (+2s)</div>
+          <div class="pill-desc">+2s isometric hold overload</div>
+        </div>
+        <div class="pill" data-val="3" onclick="setWeek(3)">
+          <div class="pill-title">Week 3 (+4s)</div>
+          <div class="pill-desc">+4s isometric hold overload</div>
+        </div>
+        <div class="pill" data-val="4" onclick="setWeek(4)">
+          <div class="pill-title">Week 4 (+6s)</div>
+          <div class="pill-desc">+6s peak hold consolidation</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="primary-btn" onclick="goToWorkoutPlan()">Go To Workout Plan &rarr;</button>
+  </section>
+
+      <section class="view" id="view-train">
+    <div class="card" style="padding:10px 12px;margin-bottom:10px;">
+      <div class="section-label" style="margin-bottom:4px;">
+        <span>4-Day Weekly Split</span>
+        <span style="color:var(--cool);">Rest: Wed, Sat &amp; Sun</span>
+      </div>
+      <div style="font-size:0.74rem;color:var(--muted);">
+        <strong>Mon &amp; Tue:</strong> Volume &amp; Alignment &bull; <strong>Thu &amp; Fri:</strong> Intensity &amp; Tendon Renfo
+      </div>
+    </div>
+    <div class="day-tabs" id="dayTabs"></div>
+    <div id="phaseOverviewArea"></div>
+    <div id="workoutPlanArea"></div>
+  </section>
+
+
+
+  <section class="view" id="view-progress">
+    <div class="card">
+      <div class="section-label"><span>Session Completion</span></div>
+      <p class="muted-note" id="progressSummary">0 exercises completed today.</p>
+      <button class="mini-btn" onclick="resetChecks()">Reset Today's Checkmarks</button>
+    </div>
+
+    <div class="card">
+      <div class="section-label"><span>Personal Best Hold &amp; Benchmark Logger</span></div>
+      <p class="muted-note">Log your cleanest max holds or strict reps (e.g., Full Planche 5s, Strict Muscle-Up 3 reps) across your 4-week cycle.</p>
+      <div class="log-row">
+        <input class="log-input" id="logSkillIn" placeholder="Skill (e.g., Tuck Planche)">
+        <input class="log-input short" id="logTimeIn" placeholder="Result (e.g., 12s)">
+        <button class="mini-btn go" onclick="saveHoldLog()">Save</button>
+      </div>
+      <div id="holdLogsList"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="howToModal" onclick="if(event.target===this) closeHowTo()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 id="howToTitle">Exercise Form Cue</h3>
+      <button class="icon-btn" onclick="closeHowTo()" aria-label="Close How To">
+        <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p id="howToBody" class="modal-body-text"></p>
+    <button class="primary-btn" onclick="closeHowTo()">Got It &amp; Resume</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="aboutModal" onclick="if(event.target===this) closeAbout()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>About JUST HOLD</h3>
+      <button class="icon-btn" onclick="closeAbout()" aria-label="Close About">
+        <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <p class="modal-body-text">
+      <strong>Fresh-CNS Sequencing:</strong> High-skill static holds and explosive pulls come first while your nervous system is fresh.<br><br>
+      <strong>3-Phase Color System:</strong> Warm-Up (Amber) preps joints; Main Workout (Cobalt) drives progressive overload; Cool-Down (Emerald) decompresses tendons.<br><br>
+      <strong>Zero Ugly Reps:</strong> Stop any hold or rep the instant scapular protraction/depression or spinal alignment breaks.
+    </p>
+        <button class="mini-btn" style="width:100%;justify-content:center;padding:11px;margin-bottom:8px;" onclick="exportAppIcon()">Download 512x512 App Icon (PNG)</button>
+
+    <button class="primary-btn" onclick="closeAbout()">Close</button>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-setup" onclick="switchTab('setup')">
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+    <span>Setup</span>
+  </button>
+  <button class="nav-btn" id="nav-train" onclick="switchTab('train')">
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/><path d="M12 2v3"/></svg>
+    <span>Train</span>
+  </button>
+  <button class="nav-btn" id="nav-progress" onclick="switchTab('progress')">
+    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+    <span>Progress</span>
+  </button>
+</nav>
+
+<script>
+const TIER1_DB = {
+  "1A": {
+    label: "1A • Push",
+    warmup: [
+      { name: "Wrist & Forearm Mobility", type: "timer", sets: 1, sec: 60, rest: 0, cue: "On hands and knees, rotate shoulders gently over wrists in both directions, then pulse fingertips into the floor." },
+      { name: "Scapular Push-Ups", type: "reps", sets: 2, reps: "10–12 reps", sec: 30, rest: 45, cue: "Keep elbows locked 100%. Push the floor away to spread shoulder blades apart, then squeeze them together." },
+      { name: "Arm Circles & Shoulder Rotations", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Draw large, controlled circles forward and backward while keeping ribs tucked and core braced." }
+    ],
+    main: [
+      { name: "Support Hold", type: "timer", sets: 3, sec: 20, rest: 90, cue: "Parallel bars/dip bars/chairs; locked elbows, shoulders depressed away from ears, straight body." },
+      { name: "Pseudo Planche Push-Ups", type: "reps", sets: 3, reps: "8–12 reps", sec: 35, rest: 90, cue: "Fingers turned out 30–45°, shoulders leaned forward past wrists, elbows tucked to ribs." },
+      { name: "Pike Push-Ups", type: "reps", sets: 3, reps: "6–10 reps", sec: 35, rest: 90, cue: "Inverted V; lower crown of head forward of hands into a tripod triangle, press to lockout." },
+      { name: "Top-of-Push-Up Protraction Plank Hold", type: "timer", sets: 3, sec: 25, rest: 60, cue: "Push floor away maximally so upper back rounds slightly, glutes/abs tight." }
+    ],
+    cooldown: [
+      { name: "Reverse Wrist Stretch", type: "timer", sets: 1, sec: 40, rest: 0, cue: "Place backs of hands gently on the floor with straight elbows to release forearm tension." },
+      { name: "Doorway Chest & Front Delt Stretch", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side: place forearm against a doorway frame and gently rotate torso away." },
+      { name: "Child's Pose Deep Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Sit hips back to heels, reach fingertips forward, and breathe slowly into upper back." }
+    ]
+  },
+  "1B": {
+    label: "1B • Pull",
+    warmup: [
+      { name: "Dead Hang", type: "timer", sets: 2, sec: 20, rest: 45, cue: "Grip bar firmly with straight arms and allow shoulders and spine to decompress." },
+      { name: "Scapular Pull-Ups", type: "reps", sets: 2, reps: "8–10 reps", sec: 30, rest: 45, cue: "Keep elbows completely straight and pull shoulder blades down away from ears." },
+      { name: "Thoracic Cat-Cow & Shoulder Rolls", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Segmentally flex and extend upper back, then roll shoulders smoothly backward." }
+    ],
+    main: [
+      { name: "Active Hang / Chin-Over-Bar Isometric Hold", type: "timer", sets: 3, sec: 15, rest: 90, cue: "Depressed active dead hang (beginner) or top chin-over-bar lock-off (intermediate)." },
+      { name: "Strict Pull-Ups", type: "reps", sets: 3, reps: "5–8 reps", sec: 35, rest: 120, cue: "Full dead hang, chest to bar without kipping, 2-second controlled lower." },
+      { name: "Australian Rows (Inverted Rows)", type: "reps", sets: 3, reps: "10–12 reps", sec: 35, rest: 90, cue: "Rigid straight line from heels to head, pull chest to bar, squeeze shoulder blades." },
+      { name: "Tuck Hang / L-Hang Hold", type: "timer", sets: 3, sec: 15, rest: 60, cue: "Shoulders depressed, knees tucked tightly to chest or straight legs horizontal at 90°." }
+    ],
+    cooldown: [
+      { name: "Forearm Flexor Stretch", type: "timer", sets: 1, sec: 70, rest: 0, cue: "35s per side: extend arm forward with palm up and gently draw fingers downward." },
+      { name: "Kneeling Overhead Lat Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Place hands on an elevated bench/chair, sink chest toward floor with straight arms." },
+      { name: "Supine Nasal Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Lie flat on back with knees bent; inhale 4s and exhale 6s through the nose." }
+    ]
+  },
+  "1C": {
+    label: "1C • Core",
+    warmup: [
+      { name: "Cat-Cow Spinal Mobilization", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Move slowly through spinal flexion and extension synced with breath." },
+      { name: "Dead Bug Alternating Reaches", type: "reps", sets: 2, reps: "10 reps", sec: 30, rest: 30, cue: "Keep lower back glued to the floor as opposite arm and leg extend." },
+      { name: "Glute Bridge Hold", type: "timer", sets: 1, sec: 30, rest: 0, cue: "Drive through heels, squeeze glutes, and keep ribs tucked down." }
+    ],
+    main: [
+      { name: "Hollow Body Hold", type: "timer", sets: 4, sec: 20, rest: 60, cue: "Lower back pressed flat into floor, ribs tucked, shoulder blades lifted, straight legs hovering." },
+      { name: "Seated Pike Leg Lifts", type: "reps", sets: 3, reps: "10–12 reps", sec: 30, rest: 60, cue: "Sit upright, hands planted beside thighs/knees, lift straight legs with zero backward lean." },
+      { name: "Plank Shoulder Taps", type: "reps", sets: 3, reps: "12–16 total reps", sec: 35, rest: 60, cue: "Tap opposite shoulder slowly with zero hip sway." },
+      { name: "Arch Body (Superman) Hold", type: "timer", sets: 3, sec: 20, rest: 60, cue: "Face down, lift chest, arms, and straight legs slightly off floor, squeezing glutes/upper back." }
+    ],
+    cooldown: [
+      { name: "Cobra / Sphinx Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Prop onto forearms or palms, keep hips grounded, and lengthen abdominals." },
+      { name: "Supine Spinal Twist", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side: drop bent knees to one side while keeping both shoulders flat." },
+      { name: "Child's Pose Deep Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Relax lower back and breathe deeply into the ribcage." }
+    ]
+  },
+  "1D": {
+    label: "1D • Legs",
+    warmup: [
+      { name: "Ankle Circles & Calf Pumps", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Rotate ankles through full range and alternate heel-to-toe pumps." },
+      { name: "Bodyweight Good Mornings", type: "reps", sets: 2, reps: "12 reps", sec: 30, rest: 30, cue: "Soft knees, flat back; hinge hips backward until hamstrings load." },
+      { name: "Deep Squat Pry Hold", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Sink into a deep squat and use elbows to gently pry knees outward." }
+    ],
+    main: [
+      { name: "Wall Sit (90° Knee Angle)", type: "timer", sets: 3, sec: 30, rest: 90, cue: "Back flat against wall, thighs parallel to floor, shins vertical." },
+      { name: "Bulgarian Split Squats", type: "reps", sets: 3, reps: "8–10 reps/leg", sec: 40, rest: 90, cue: "Rear foot elevated, 2-second controlled descent, drive through front heel." },
+      { name: "Single-Leg Romanian Deadlift", type: "reps", sets: 3, reps: "8 reps/leg", sec: 35, rest: 60, cue: "Soft standing knee, flat back, hinge hips back while extending free leg behind." },
+      { name: "Single-Leg Calf Raise + 10s Top Hold", type: "reps", sets: 3, reps: "12 reps + 10s hold/leg", sec: 40, rest: 60, cue: "Full stretch at bottom, press onto big toe mound, 10s peak hold on final rep." }
+    ],
+    cooldown: [
+      { name: "Standing Quad & Hip Flexor Stretch", type: "timer", sets: 1, sec: 70, rest: 0, cue: "35s per leg: tuck pelvis under and draw heel gently toward glute." },
+      { name: "Seated Forward Fold", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Hinge from the hips over straight legs without forcing lower back rounding." },
+      { name: "Wall Calf Stretch", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per leg: press back heel into floor with straight knee to lengthen gastrocnemius." }
+    ]
+  }
+};
+
+const TIER2_DB = {
+  handstand: {
+    name: "2A. Handstand",
+    beginner: {
+      warmup: [
+        { name: "Wrist & Finger Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Warm wrists in all angles and perform fingertip pulses on the floor." },
+        { name: "Overhead Scapular Shrugs", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "In a pike or plank, push shoulders tall toward ears with locked elbows." },
+        { name: "Hollow Body Hold", type: "timer", sets: 2, sec: 20, rest: 45, cue: "Press lower back flat into floor, ribs tucked, glutes and legs tight." }
+      ],
+      main: [
+        { name: "Floor Pike Hold", type: "timer", sets: 4, sec: 20, rest: 75, cue: "Walk feet toward hands to stack hips over shoulders; push floor away tall." },
+        { name: "Feet-Elevated Pike Hold", type: "timer", sets: 4, sec: 15, rest: 90, cue: "Feet on box/chair, torso vertical, ears covered by shoulders." },
+        { name: "Elevated Pike Shoulder Taps", type: "reps", sets: 3, reps: "10 total", sec: 30, rest: 75, cue: "Shift weight deliberately over support arm before tapping opposite shoulder." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Gently stretch wrist extensors with straight elbows." },
+        { name: "Overhead Lat Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Sink chest downward with hands elevated to open shoulders." },
+        { name: "Child's Pose", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Slow nasal breaths to down-regulate nervous system." }
+      ]
+    },
+    intermediate: {
+      warmup: [
+        { name: "Wrist & Finger Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Finger-grip pulses and palm heel rocks to prepare balance control." },
+        { name: "Wall Scapular Shrugs", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "In chest-to-wall handstand, elevate shoulders maximally." },
+        { name: "Chest-to-Wall Primer", type: "timer", sets: 2, sec: 15, rest: 45, cue: "Stacked line, tucked ribs, pointed toes lightly touching wall." }
+      ],
+      main: [
+                { name: "Wall Heel Pulls", type: "reps", sets: 4, reps: "5 pulls", sec: 30, rest: 90, cue: "Press fingertips hard into floor to pull heels 1 inch off wall with control." },
+
+                  { name: "Wall Toe Pulls", type: "reps", sets: 4, reps: "5 pulls", sec: 30, rest: 90, cue: "Picture standing on your feet and rocking between toes and heels; fingers = toes, heel of palm/wrist = heel." },
+        { name: "Controlled Freestanding Kick-Ups", type: "reps", sets: 4, reps: "4 reps", sec: 30, rest: 90, cue: "Kick up smoothly into stacked hip alignment without over-kicking." },
+        { name: "Freestanding Max-Quality Attempts", type: "timer", sets: 3, sec: 10, rest: 90, cue: "Grip floor with fingertips, breathe calmly, bail cleanly via pirouette." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Release forearm extensors gently." },
+        { name: "Doorway Chest Stretch", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side to open front delts and pecs." },
+        { name: "Supine Neck Release & Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Lie flat, relax upper traps, and breathe slowly." }
+      ]
+    },
+    advanced: {
+      warmup: [
+        { name: "Wrist & Finger Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Thorough finger and wrist proprioception warm-up." },
+        { name: "Wall Heel/Toe Pull Primer", type: "reps", sets: 2, reps: "4 pulls", sec: 25, rest: 45, cue: "Dial in micro-balance corrections before freestanding holds." },
+        { name: "15s Freestanding Line Hold", type: "timer", sets: 2, sec: 15, rest: 60, cue: "Submaximal alignment primer with stacked ribs and hips." }
+      ],
+      main: [
+        { name: "Freestanding Straight Handstand Hold (Unlock Benchmark)", type: "timer", sets: 4, sec: 20, rest: 120, cue: "Locked elbows, elevated shoulders, calm breathing, zero banana-back." },
+        { name: "Straddle-to-Straight Leg Transitions", type: "reps", sets: 3, reps: "5 slow reps", sec: 35, rest: 90, cue: "Open and close legs slowly overhead while keeping hips stacked." },
+        { name: "Tuck Handstand to Straight Extension", type: "reps", sets: 3, reps: "4 slow reps", sec: 35, rest: 90, cue: "Pull knees to chest without dropping hips, then extend cleanly." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Gentle forearm and wrist decompression." },
+        { name: "Overhead Lat Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Lengthen lats and thoracic spine." },
+        { name: "Supine Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Slow nasal recovery breathing." }
+      ]
+    }
+  },
+  hspu: {
+    name: "2B. Handstand Push-Up",
+    beginner: {
+      warmup: [
+        { name: "Wrist Mobility", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Wrist circles and palm presses." },
+        { name: "Scapular Push-Ups", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "Protract and retract shoulder blades with locked arms." },
+        { name: "Floor Pike Hold", type: "timer", sets: 2, sec: 15, rest: 45, cue: "Prime overhead shoulder stacking." }
+      ],
+      main: [
+        { name: "Floor Pike Push-Ups (Tripod Triangle Path)", type: "reps", sets: 4, reps: "6–10 reps", sec: 35, rest: 90, cue: "Lower crown of head forward of hands to form a triangle, press back to overhead lockout." },
+        { name: "Feet-Elevated Pike Push-Ups", type: "reps", sets: 3, reps: "5–8 reps", sec: 35, rest: 90, cue: "Elevate feet on bench/box; keep elbows tucked forward, not flared." },
+        { name: "Bottom-of-Pike Tripod Hold", type: "timer", sets: 3, sec: 10, rest: 75, cue: "Hover head 1 inch off floor in tripod triangle with tight core." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Release wrist extensors." },
+        { name: "Doorway Chest", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side pec and front delt opener." },
+        { name: "Child's Pose", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Decompress shoulders and upper back." }
+      ]
+    },
+    intermediate: {
+      warmup: [
+        { name: "Wrist Mobility", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Full wrist prep." },
+        { name: "Floor Pike Push-Ups", type: "reps", sets: 2, reps: "6 reps", sec: 25, rest: 45, cue: "Groove the forward tripod pressing path." },
+        { name: "Chest-to-Wall Primer", type: "timer", sets: 2, sec: 15, rest: 45, cue: "Tight hollow body alignment against wall." }
+      ],
+      main: [
+        { name: "Chest-to-Wall HSPUs", type: "reps", sets: 4, reps: "3–6 reps", sec: 35, rest: 120, cue: "Lower head forward of hands, touch lightly, and press to full overhead lockout." },
+        { name: "Slow Wall HSPU Negatives (5s Lower)", type: "reps", sets: 3, reps: "3–4 reps", sec: 35, rest: 120, cue: "Take a full 5 seconds to lower with hollow core and tucked elbows." },
+        { name: "Chest-to-Wall Forehead-Hover Hold", type: "timer", sets: 3, sec: 8, rest: 90, cue: "Hold 1 inch above floor with shoulders actively pressing." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Wrist decompression." },
+        { name: "Overhead Lat/Tricep Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Stretch long head of triceps and lats." },
+        { name: "Supine Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Relax neck and shoulders." }
+      ]
+    },
+    advanced: {
+      warmup: [
+        { name: "Wrist/Finger Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Prepare wrists and finger balance." },
+        { name: "Wall HSPU Primer", type: "reps", sets: 2, reps: "3 reps", sec: 25, rest: 60, cue: "Crisp submaximal wall reps." },
+        { name: "Freestanding Hold", type: "timer", sets: 2, sec: 15, rest: 60, cue: "Lock in freestanding balance line." }
+      ],
+      main: [
+        { name: "Strict Freestanding HSPU (Unlock Benchmark)", type: "reps", sets: 4, reps: "1–3 reps", sec: 35, rest: 150, cue: "Prerequisite: 15–20s+ freestanding hold. Lower with control and press to clean lockout." },
+        { name: "Freestanding HSPU Negatives to 2s Tripod Headstand Pause", type: "reps", sets: 3, reps: "2–3 reps", sec: 35, rest: 120, cue: "Controlled eccentric into a 2-second balanced tripod pause." },
+        { name: "Elevated / Parallette Wall HSPUs", type: "reps", sets: 3, reps: "4–6 reps", sec: 35, rest: 120, cue: "Deep deficit range of motion with zero lower-back arch." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Wrist extensor release." },
+        { name: "Doorway Chest", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side front delt opener." },
+        { name: "Supine Neck & Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Full recovery breathing." }
+      ]
+    }
+  },  press: {
+    name: "2C. Handstand Press",
+    beginner: {
+      warmup: [
+        { name: "Wrist Mobility", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Wrist circles and palm leans." },
+        { name: "Scapular Push-Ups", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "Lock elbows and drive protraction." },
+        { name: "Straddle Hamstring Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Open pancake mobility to reduce hip-stack resistance." }
+      ],
+      main: [
+        { name: "Seated Straddle Leg Lifts", type: "reps", sets: 4, reps: "10–12 reps", sec: 30, rest: 75, cue: "Hands planted in front between thighs; lift straight legs with zero backward lean." },
+        { name: "Tuck & Straddle Hip-Stack Toe Floats", type: "reps", sets: 4, reps: "6–8 reps", sec: 30, rest: 90, cue: "Lean shoulders slightly forward over wrists until hips stack and toes float lightly." },
+        { name: "Elevated Box Straddle Press Negatives (4s Lower)", type: "reps", sets: 3, reps: "4 reps", sec: 30, rest: 90, cue: "Keep elbows locked 100% and lower toes slowly to box with deep compression." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Forearm release." },
+        { name: "Seated Pancake Fold", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Keep spine long as chest folds toward floor." },
+        { name: "Child's Pose", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Relax shoulders and hip flexors." }
+      ]
+    },
+    intermediate: {
+      warmup: [
+        { name: "Wrist/Finger Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Warm wrists for planche-lean shoulder loading." },
+        { name: "Seated Straddle Lifts", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "Activate hip-flexor compression." },
+        { name: "Chest-to-Wall Primer", type: "timer", sets: 2, sec: 15, rest: 45, cue: "Overhead line activation." }
+      ],
+      main: [
+        { name: "Back-to-Wall Straddle Press Negatives (5s Lower)", type: "reps", sets: 4, reps: "3–4 reps", sec: 35, rest: 120, cue: "Rest upper back lightly on wall, fold hips deeply, and lower feet slowly." },
+        { name: "Wall-Assisted Straddle Press-Ups", type: "reps", sets: 4, reps: "3–4 reps", sec: 35, rest: 120, cue: "Press hips up along wall with straight arms and tight compression." },
+        { name: "Feet-Elevated Straddle Press (Step/Blocks)", type: "reps", sets: 3, reps: "4–5 reps", sec: 35, rest: 90, cue: "Use slight elevation to press smoothly into handstand with zero jump." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Wrist release." },
+        { name: "Doorway Chest", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side chest opener." },
+        { name: "Seated Pancake Fold", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Deepen compression flexibility." }
+      ]
+    },
+    advanced: {
+      warmup: [
+        { name: "Wrist/Finger Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Full wrist prep." },
+        { name: "Straddle/Pike Compression Lifts", type: "reps", sets: 2, reps: "8 reps", sec: 25, rest: 45, cue: "Prime active compression." },
+        { name: "Freestanding Line Hold", type: "timer", sets: 2, sec: 15, rest: 60, cue: "Establish calm overhead balance." }
+      ],
+      main: [
+        { name: "Strict Freestanding Straddle Handstand Press (Unlock Benchmark)", type: "reps", sets: 4, reps: "1–3 reps", sec: 35, rest: 150, cue: "Lean shoulders forward, stack hips over wrists, and float straddle legs up with locked elbows." },
+        { name: "Freestanding Straddle Press Negatives to 2\" Hover & Re-Press", type: "reps", sets: 3, reps: "2–3 reps", sec: 35, rest: 150, cue: "Lower toes to 2 inches above floor without touching, then press back up." },
+        { name: "Strict Pike Handstand Press Attempts / 5s Negatives", type: "reps", sets: 3, reps: "2–3 reps", sec: 35, rest: 150, cue: "Legs together and locked straight; fold deeply and press with pure straight-arm strength." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Wrist decompression." },
+        { name: "Overhead Lat Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Shoulder and lat release." },
+        { name: "Supine Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Parasympathetic recovery." }
+      ]
+    }
+  },
+  planche: {
+    name: "2D. Planche",
+    beginner: {
+      warmup: [
+        { name: "Wrist Mobility", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Warm wrists thoroughly with fingers turned outward 30–45°." },
+        { name: "Scapular Push-Ups", type: "reps", sets: 2, reps: "12 reps", sec: 25, rest: 45, cue: "Maximal protraction at top with locked elbows." },
+        { name: "Planche Lean Primer", type: "timer", sets: 2, sec: 12, rest: 45, cue: "Submaximal lean with depressed, protracted shoulders." }
+      ],
+      main: [
+        { name: "Tuck Planche Hold", type: "timer", sets: 4, sec: 12, rest: 90, cue: "Symmetrical tuck on floor/parallettes; elbows locked 100%, hips level with shoulders." },
+        { name: "Feet-Elevated Planche Lean Holds", type: "timer", sets: 3, sec: 15, rest: 90, cue: "Feet at shoulder height, shoulders leaned past wrists, posterior pelvic tilt." },
+        { name: "Pseudo Planche Push-Ups", type: "reps", sets: 3, reps: "8–10 reps", sec: 35, rest: 90, cue: "Maintain forward shoulder lean throughout both descent and lockout." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Wrist extensor stretch." },
+        { name: "Doorway Bicep/Chest", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side: gently open distal bicep tendon and chest." },
+        { name: "Child's Pose", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Decompress shoulders." }
+      ]
+    },
+    intermediate: {
+      warmup: [
+        { name: "Wrist & Bicep Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Supinated wrist rocks and gentle straight-arm leans." },
+        { name: "Scapular Push-Ups", type: "reps", sets: 2, reps: "12 reps", sec: 25, rest: 45, cue: "Lock in protraction." },
+        { name: "Tuck Planche Primer", type: "timer", sets: 2, sec: 8, rest: 45, cue: "Light nervous-system activation hold." }
+      ],
+      main: [
+        { name: "Advanced Tuck Planche Hold", type: "timer", sets: 4, sec: 8, rest: 120, cue: "Push knees back so hips open and back flattens; zero elbow bend." },
+        { name: "Tuck-to-Straddle Planche Extensions (Dynamic Swings with 1-2s Catch)", type: "reps", sets: 4, reps: "4–5 reps", sec: 35, rest: 120, cue: "Extend symmetrically into straddle, pause 1–2s, and return cleanly to tuck." },
+        { name: "Tuck Planche Push-Ups", type: "reps", sets: 3, reps: "5–8 reps", sec: 35, rest: 120, cue: "Keep hips level and shoulders protracted through full pressing range." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Wrist release." },
+        { name: "Supinated Wall Bicep Stretch", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side: palm flat on wall with fingers pointing down, gently turn away." },
+        { name: "Child's Pose", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Shoulder recovery." }
+      ]
+    },
+    advanced: {
+      warmup: [
+        { name: "Wrist & Bicep Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Full straight-arm tendon warm-up." },
+        { name: "Scapular Push-Ups & Lean Rocks", type: "reps", sets: 2, reps: "8 reps", sec: 25, rest: 45, cue: "Dynamic protraction leans." },
+        { name: "Tuck/Adv. Tuck Primer", type: "timer", sets: 2, sec: 6, rest: 60, cue: "Submaximal warm-up hold." }
+      ],
+      main: [
+        { name: "Full Planche Unlock Attempts (Unassisted or Overhead Band-Assisted at Hips)", type: "timer", sets: 4, sec: 5, rest: 180, cue: "Symmetrical full body line, locked elbows, hard protraction, glutes squeezed." },
+        { name: "Half-Lay Planche Hold (Symmetrical 90° Knee Bridge)", type: "timer", sets: 3, sec: 6, rest: 150, cue: "Hips fully extended in line with torso, knees bent 90° symmetrically." },
+        { name: "Tuck-to-Full Planche Extensions (Kick-Outs with 1-2s Pause)", type: "reps", sets: 3, reps: "3–4 reps", sec: 35, rest: 150, cue: "Extend both legs together into full planche, pause 1–2s, return under control." },
+        { name: "Straddle Planche Hold", type: "timer", sets: 3, sec: 8, rest: 150, cue: "Note: It is normal if hips sit slightly higher than legs at first until shoulder/glute strength levels the line." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Wrist decompression." },
+        { name: "Doorway Bicep/Chest", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side tendon recovery." },
+        { name: "Child's Pose", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Deep breathing." }
+      ]
+    }
+  },
+    frontlever: {
+    name: "2E. Front Lever",
+    beginner: {
+      warmup: [
+        { name: "Dead Hang & Scapular Pull-Ups", type: "reps", sets: 2, reps: "8 reps", sec: 25, rest: 45, cue: "Depress shoulders down away from ears with locked arms." },
+        { name: "Hollow Body Hold", type: "timer", sets: 2, sec: 15, rest: 45, cue: "Lock in posterior pelvic tilt and ribcage depression." }
+      ],
+      main: [
+        { name: "Tuck Front Lever Raises (Dead Hang to Tuck)", type: "reps", sets: 4, reps: "5–6 reps", sec: 30, rest: 90, cue: "Pull bar down with straight arms to raise tucked hips to horizontal without swinging." },
+        { name: "Tuck Front Lever Hold", type: "timer", sets: 4, sec: 6, rest: 90, cue: "Elbows 100% locked, lats depressed, back flat and parallel to floor." }
+      ],
+      cooldown: [
+        { name: "Forearm Flexor Stretch", type: "timer", sets: 1, sec: 70, rest: 0, cue: "35s per side forearm release." },
+        { name: "Overhead Lat Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Lengthen lats and teres major." }
+      ]
+    },
+    intermediate: {
+      warmup: [
+        { name: "Scapular Pull-Ups", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "Activate straight-arm lat depression." },
+        { name: "Tuck Front Lever Raises", type: "reps", sets: 2, reps: "4 reps", sec: 25, rest: 45, cue: "Groove straight-arm lever path." }
+      ],
+      main: [
+        { name: "Advanced Tuck Front Lever Hold", type: "timer", sets: 4, sec: 8, rest: 120, cue: "Push knees out to 90° hip angle with a completely flat back and locked elbows." },
+        { name: "Tuck-to-Single-Leg Front Lever Extensions (Alternating Sides, 1-2s Pause)", type: "reps", sets: 3, reps: "6 total reps", sec: 35, rest: 120, cue: "Extend one leg straight while keeping opposite knee tucked; pause 1–2s per side." },
+        { name: "Tuck Front Lever Rows", type: "reps", sets: 3, reps: "5–6 reps", sec: 35, rest: 120, cue: "Pull hips and chest up to bar height while staying horizontal." }
+      ],
+      cooldown: [
+        { name: "Forearm Flexor", type: "timer", sets: 1, sec: 80, rest: 0, cue: "40s per side forearm stretch." },
+        { name: "Overhead Lat", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Lat opener." },
+        { name: "Supine Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Recovery breathing." }
+      ]
+    },
+    advanced: {
+      warmup: [
+        { name: "Scapular Pull-Ups & Active Hang", type: "reps", sets: 2, reps: "8 reps", sec: 25, rest: 45, cue: "Prime lat depression and grip." },
+        { name: "Adv. Tuck/Single-Leg Primer", type: "timer", sets: 2, sec: 6, rest: 60, cue: "Submaximal tension primer." }
+      ],
+      main: [
+        { name: "Band-Assisted Full Front Lever Hold (Band Under Hips/Lower Back)", type: "timer", sets: 4, sec: 6, rest: 150, cue: "Full straight-body line; drive bar down into hips with locked elbows." },
+        { name: "Half-Lay Front Lever Hold (Unassisted Pre-Full Bridge)", type: "timer", sets: 3, sec: 6, rest: 120, cue: "Torso and thighs completely flat, knees bent 90°." },
+        { name: "Diamond-to-Straddle Front Lever Hold (High-Hip to Level)", type: "timer", sets: 3, sec: 8, rest: 120, cue: "Open knees from Adv. Tuck into a diamond shape with feet together, then extend to wide straddle starting slightly above hips and lowering to level over time." }
+      ],
+      cooldown: [
+        { name: "Forearm Flexor", type: "timer", sets: 1, sec: 80, rest: 0, cue: "40s per side." },
+        { name: "Overhead Lat", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Lat decompression." },
+        { name: "Supine Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Nasal recovery breathing." }
+      ]
+    }
+  },
+  muscleup: {
+    name: "2F. Muscle-Up",
+    beginner: {
+      warmup: [
+        { name: "Dead Hang & Scapular Pull-Ups", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "Prime explosive lat depression." },
+        { name: "Wrist Mobility", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Warm wrists for false-grip and turnover loading." },
+        { name: "Push-Ups", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "Activate chest and triceps for dip lockout." }
+      ],
+      main: [
+        { name: "Explosive Chest-to-Bar Pull-Ups", type: "reps", sets: 4, reps: "4–6 reps", sec: 30, rest: 120, cue: "Pull fast and explosively from dead hang so lower chest strikes the bar." },
+        { name: "Straight-Bar Dips (Deep Range)", type: "reps", sets: 4, reps: "6–8 reps", sec: 35, rest: 90, cue: "Lower chest to bar with legs slightly forward for counterbalance, press to lockout." },
+        { name: "Top-of-Bar Support Hold", type: "timer", sets: 3, sec: 20, rest: 75, cue: "Setup Tip: Use a Pullover entry to mount high bars without wasting jump energy." }
+      ],
+      cooldown: [
+        { name: "Forearm/Wrist", type: "timer", sets: 1, sec: 70, rest: 0, cue: "35s per side wrist and forearm stretch." },
+        { name: "Doorway Chest", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side chest opener." },
+        { name: "Overhead Lat", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Lat stretch." }
+      ]
+    },
+    intermediate: {
+      warmup: [
+        { name: "Scapular Pull-Ups", type: "reps", sets: 2, reps: "8 reps", sec: 25, rest: 45, cue: "Activate lats." },
+        { name: "Wrist Turnover Prep", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Practice wrist roll-over motion." },
+        { name: "Explosive Pull-Ups", type: "reps", sets: 2, reps: "3 reps", sec: 25, rest: 60, cue: "High-velocity pulling primer." }
+      ],
+      main: [
+        { name: "Slow Muscle-Up Transition Negatives (5s Lower, Pullover Entry)", type: "reps", sets: 4, reps: "3–4 reps", sec: 35, rest: 120, cue: "Start in support, lean chest over bar, and roll wrists/elbows smoothly into hang without chicken-winging." },
+        { name: "Band-Assisted / Low-Bar Jumping Muscle-Ups (C-Curve Arc)", type: "reps", sets: 4, reps: "3–5 reps", sec: 35, rest: 120, cue: "Pull hips slightly back in a C-curve arc around the bar, then throw chest forward over bar." },
+        { name: "Russian Dips", type: "reps", sets: 3, reps: "5–6 reps", sec: 35, rest: 90, cue: "Lower forearms onto parallel bars, shift forward, and press cleanly to support." }
+      ],
+      cooldown: [
+        { name: "Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Wrist extensor release." },
+        { name: "Doorway Chest/Tricep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side." },
+        { name: "Supine Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Recovery breathing." }
+      ]
+    },
+    advanced: {
+      warmup: [
+        { name: "Scapular Pull-Ups & Wrist Mobility", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Warm lats and wrist turnover." },
+        { name: "Explosive High Pull-Ups", type: "reps", sets: 2, reps: "3 reps", sec: 25, rest: 60, cue: "Pull bar toward navel." },
+        { name: "Transition Negatives", type: "reps", sets: 2, reps: "2 reps", sec: 25, rest: 60, cue: "Groove symmetrical turnover." }
+      ],
+      main: [
+        { name: "Strict / Clean Bar Muscle-Up (Unlock Benchmark)", type: "reps", sets: 4, reps: "1–3 reps", sec: 35, rest: 150, cue: "Symmetrical turnover with both elbows clearing simultaneously—zero chicken-wings." },
+        { name: "False-Grip / Slow Strict Muscle-Up (Zero Swing)", type: "reps", sets: 3, reps: "1–2 reps", sec: 35, rest: 150, cue: "Dead-stop pull directly through the transition with zero momentum." },
+        { name: "Explosive Chest-to-Hip Pull-Ups", type: "reps", sets: 3, reps: "4–5 reps", sec: 35, rest: 120, cue: "Maximize pulling height for effortless muscle-up clearance." }
+      ],
+      cooldown: [
+        { name: "Forearm/Reverse Wrist", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Forearm and wrist decompression." },
+        { name: "Doorway Chest", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side." },
+        { name: "Overhead Lat & Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Deep recovery." }
+      ]
+    }
+  }
+};
+
+const TIER3_DB = {
+  fullplanche: {
+    label: "3A • Planche",
+    warmup: [
+      { name: "Wrist & Forearm Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Thorough wrist and distal bicep tendon warm-up." },
+      { name: "Scapular Push-Ups", type: "reps", sets: 2, reps: "10–12 reps", sec: 25, rest: 45, cue: "Maximal protraction with locked elbows." },
+      { name: "Sub-Max Planche Leans", type: "timer", sets: 2, sec: 12, rest: 45, cue: "Gradually increase forward shoulder lean." },
+      { name: "Tuck/Straddle Primer", type: "timer", sets: 2, sec: 5, rest: 60, cue: "Crisp CNS activation hold." }
+    ],
+    main: [
+      { name: "Full Planche Hold", type: "timer", sets: 4, sec: 5, rest: 180, cue: "Fresh CNS priority. Locked elbows, hard protraction, glutes squeezed, zero hip sag." },
+      { name: "Full Planche Press", type: "reps", sets: 3, reps: "2–3 reps", sec: 35, rest: 180, cue: "Press from full planche to handstand and lower back with locked elbows." },
+      { name: "Full Planche Push-Up", type: "reps", sets: 3, reps: "3–5 reps", sec: 35, rest: 165, cue: "Maintain horizontal full planche line throughout press; zero ugly reps." },
+      { name: "Renfo: Feet-Elevated Planche Lean Reps (Rocks)", type: "reps", sets: 3, reps: "6–8 reps", sec: 35, rest: 90, cue: "Rock shoulders smoothly past wrists and back to build tendon resilience." }
+    ],
+    cooldown: [
+      { name: "Reverse Wrist Stretch", type: "timer", sets: 1, sec: 90, rest: 0, cue: "45s per side wrist extensor release." },
+      { name: "Doorway Chest & Bicep Stretch", type: "timer", sets: 2, sec: 30, rest: 15, cue: "Gentle straight-arm bicep tendon decompression." },
+      { name: "Child's Pose Nasal Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Full nervous-system cool-down." }
+    ]
+  },
+  maltese: {
+    label: "3B • Maltese",
+    warmup: [
+      { name: "Wrist, Elbow & Bicep Tendon Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Supinated wrist rocks and gentle straight-arm pulses." },
+      { name: "Wide Scapular Push-Ups", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "Protract and depress shoulders in a wide hand position." },
+      { name: "Sub-Max Maltese Leans", type: "timer", sets: 2, sec: 10, rest: 45, cue: "Hands wider than shoulder-width, fingers turned out; lean gently." },
+      { name: "Wide-Grip Straddle/Tuck Primer", type: "timer", sets: 2, sec: 4, rest: 60, cue: "Submaximal wide-arm activation." }
+    ],
+    main: [
+      { name: "Maltese Hold", type: "timer", sets: 4, sec: 3, rest: 210, cue: "Arms wide at ~45°, body horizontal in line with hands, locked elbows." },
+      { name: "Maltese Press (or 4s Negative)", type: "reps", sets: 3, reps: "1–2 reps", sec: 35, rest: 210, cue: "Lower slowly from handstand into wide Maltese line with zero elbow bend." },
+      { name: "Renfo: Wide-Grip Planche Lean Reps (Maltese Rocks)", type: "reps", sets: 3, reps: "5–6 reps", sec: 35, rest: 105, cue: "Controlled wide-angle shoulder rocks for bicep and anterior delt tendon conditioning." }
+    ],
+    cooldown: [
+      { name: "Supinated Wall Bicep & Forearm Stretch", type: "timer", sets: 1, sec: 90, rest: 0, cue: "45s per side gentle bicep tendon lengthening." },
+      { name: "Reverse Wrist Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Wrist release." },
+      { name: "Child's Pose Nasal Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Slow recovery breathing." }
+    ]
+  },
+  oahs: {
+    label: "3C • OAHS",
+    warmup: [
+      { name: "Wrist & Finger Proprioception Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Finger-grip pulses and micro-balance drills." },
+      { name: "Overhead Scapular Shrugs", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "Maximal overhead elevation." },
+      { name: "Two-Arm Free Handstand Line Hold", type: "timer", sets: 2, sec: 20, rest: 60, cue: "Establish calm, stacked alignment." },
+      { name: "One-Finger Assisted Weight Shifts", type: "reps", sets: 2, reps: "4/side", sec: 25, rest: 60, cue: "Shift hips over support hand before lightening opposite fingers." }
+    ],
+    main: [
+      { name: "One Arm Handstand Hold", type: "timer", sets: 4, sec: 5, rest: 120, cue: "5s per arm: push tall through support shoulder, stack hip over wrist, grip with fingers." },
+      { name: "OAHS Controlled Weight Shifts (2s Pause)", type: "reps", sets: 3, reps: "3 reps/arm", sec: 35, rest: 120, cue: "Shift smoothly onto one arm, pause 2s unassisted, return cleanly." },
+      { name: "Strict Handstand Press", type: "reps", sets: 3, reps: "3–4 reps", sec: 35, rest: 150, cue: "Straight-arm compression press to reinforce overhead control." },
+      { name: "Renfo: One-Arm Wall Shoulder Taps", type: "reps", sets: 3, reps: "6–8 total reps", sec: 35, rest: 90, cue: "Slow unilateral shoulder loading against wall with zero hip twist." }
+    ],
+    cooldown: [
+      { name: "Reverse Wrist & Finger Stretch", type: "timer", sets: 1, sec: 90, rest: 0, cue: "45s per side." },
+      { name: "Kneeling Overhead Lat Stretch", type: "timer", sets: 2, sec: 30, rest: 15, cue: "Open lats and thoracic spine." },
+      { name: "Supine Neck Release & Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Release upper trap tension." }
+    ]
+  },
+  elitefl: {
+    label: "3D • Front Lever",
+    warmup: [
+      { name: "Active Dead Hang & Scapular Pull-Ups", type: "reps", sets: 2, reps: "8–10 reps", sec: 25, rest: 45, cue: "Depress shoulders forcefully." },
+      { name: "Hollow Body Hold", type: "timer", sets: 2, sec: 20, rest: 45, cue: "Lock in full-body tension." },
+      { name: "Ice Cream Makers", type: "reps", sets: 2, reps: "4–5 reps", sec: 25, rest: 60, cue: "Pull to top of pull-up and lower with straight arms into horizontal lever." },
+      { name: "Tuck/Straddle Primer", type: "timer", sets: 2, sec: 5, rest: 60, cue: "Submaximal CNS primer." }
+    ],
+    main: [
+      { name: "Full Front Lever Hold", type: "timer", sets: 4, sec: 6, rest: 180, cue: "Locked elbows, hard lat depression, glutes and quads tight in a straight line." },
+      { name: "Front Lever Pulls (Dead Hang to Horizontal/Inverted)", type: "reps", sets: 3, reps: "3–4 reps", sec: 35, rest: 180, cue: "Keep arms 100% locked as you pull body from dead hang to horizontal or inverted." },
+      { name: "Front Lever Rows", type: "reps", sets: 3, reps: "3–5 reps", sec: 35, rest: 165, cue: "Row bar to lower chest/abs while holding horizontal full-body alignment." },
+      { name: "Renfo: Dragon Flag Negatives (4-5s Lower)", type: "reps", sets: 3, reps: "5–6 reps", sec: 35, rest: 90, cue: "Keep body rigid from shoulders to toes; lower slowly to 1 inch above bench/floor." }
+    ],
+    cooldown: [
+      { name: "Forearm Flexor Stretch", type: "timer", sets: 1, sec: 90, rest: 0, cue: "45s per side." },
+      { name: "Kneeling Overhead Lat Opener", type: "timer", sets: 2, sec: 30, rest: 15, cue: "Deep lat stretch." },
+      { name: "Supine Spinal Twist & Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side." }
+    ]
+  },
+  hspu90: {
+    label: "3E • 90° HSPU",
+    warmup: [
+      { name: "Wrist & Forearm Mobility", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Warm wrists for deep forward lean." },
+      { name: "Scapular Push-Ups", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "Activate serratus and protraction." },
+      { name: "Pike Push-Ups (Controlled Tempo)", type: "reps", sets: 2, reps: "6–8 reps", sec: 25, rest: 45, cue: "Groove elbow tuck and forward lean." },
+      { name: "Free Handstand Line Hold", type: "timer", sets: 2, sec: 15, rest: 60, cue: "Overhead balance activation." }
+    ],
+    main: [
+      { name: "Full 90° Handstand Push-Up", type: "reps", sets: 4, reps: "2–4 reps", sec: 40, rest: 180, cue: "Lower from handstand into horizontal 90° bent-arm planche and press back to handstand." },
+      { name: "90° Bent-Arm Planche Isometric Hold", type: "timer", sets: 3, sec: 4, rest: 150, cue: "Elbows tucked 90° into ribs, body horizontal, shoulders leaned forward." },
+      { name: "Deep Strict Handstand Push-Ups (Parallettes/Elevated)", type: "reps", sets: 3, reps: "4–6 reps", sec: 35, rest: 150, cue: "Full range vertical pressing power." },
+      { name: "Renfo: Slow 90° HSPU Eccentric Negatives (5s Lower)", type: "reps", sets: 3, reps: "3 reps", sec: 35, rest: 120, cue: "Control the 5-second descent from handstand to 90° hover." }
+    ],
+    cooldown: [
+      { name: "Reverse Wrist Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Wrist release." },
+      { name: "Doorway Chest & Front Delt Stretch", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side." },
+      { name: "Child's Pose Nasal Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Cool-down breathing." }
+    ]
+  },
+  hefesto: {
+    label: "3F • Hefesto",
+    warmup: [
+      { name: "Supinated Wrist & Bicep Tendon Prep", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Carefully warm distal biceps and supinated wrists." },
+      { name: "Supinated Scapular Pull-Ups", type: "reps", sets: 2, reps: "8 reps", sec: 25, rest: 45, cue: "Chin-up grip scapular depression." },
+      { name: "German Hang Hold", type: "timer", sets: 2, sec: 15, rest: 60, cue: "Gradually open anterior shoulders and biceps in bottom hang." },
+      { name: "Controlled Skin the Cat", type: "reps", sets: 2, reps: "3 reps", sec: 30, rest: 60, cue: "Rotate smoothly through full shoulder extension and flexion." }
+    ],
+    main: [
+            { name: "Full Hefesto (Straight Bar or Rings)", type: "reps", sets: 4, reps: "2–3 reps", sec: 40, rest: 195, cue: "From supinated back-lever/hang behind bar, curl hips and torso up into support." },
+
+            { name: "Supinated Back Lever Hold", type: "timer", sets: 3, sec: 6, rest: 150, cue: "Palms facing up/forward, locked elbows, straight body parallel to floor." },
+      { name: "Korean Dips", type: "reps", sets: 3, reps: "5–8 reps", sec: 35, rest: 150, cue: "Bar behind back, lower deep with controlled shoulder extension and press up." },
+      { name: "Renfo: Slow Hefesto Eccentric Negatives (5s Lower)", type: "reps", sets: 3, reps: "2–3 reps", sec: 35, rest: 120, cue: "Lower slowly from behind-the-back support into hang to build bicep tendon tolerance." }
+    ],
+    cooldown: [
+      { name: "Supinated Wall Bicep & Forearm Stretch", type: "timer", sets: 1, sec: 90, rest: 0, cue: "45s per side." },
+      { name: "Cross-Body Posterior Shoulder Stretch", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side." },
+      { name: "Supine Nasal Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Recovery breathing." }
+    ]
+  },
+  oap: {
+    label: "3G • OAP",
+    warmup: [
+      { name: "Two-Arm Dead Hang & Scapular Pull-Ups", type: "reps", sets: 2, reps: "8 reps", sec: 25, rest: 45, cue: "Prime lat and grip readiness." },
+      { name: "Single-Arm Shrugs", type: "reps", sets: 2, reps: "4/arm", sec: 25, rest: 45, cue: "Pack shoulder blade down on one arm without twisting." },
+      { name: "Explosive Two-Arm Pull-Ups", type: "reps", sets: 2, reps: "4 reps", sec: 25, rest: 60, cue: "Fast, crisp pulling power." },
+      { name: "One-Arm Lock-Off Primer", type: "timer", sets: 2, sec: 4, rest: 60, cue: "4s per arm submaximal top lock-off." }
+    ],
+    main: [
+      { name: "Strict One Arm Pull-Up", type: "reps", sets: 4, reps: "1–3 reps/arm", sec: 40, rest: 180, cue: "Initiate with packed shoulder, pull chin cleanly over bar with minimal torso rotation." },
+      { name: "One-Arm Isometric Lock-Offs (Top & 90°)", type: "timer", sets: 3, sec: 5, rest: 150, cue: "5s per arm: hold chin over bar or 90° elbow angle with packed shoulder." },
+      { name: "Archer Pull-Ups (or Weighted Pull-Ups)", type: "reps", sets: 3, reps: "4–6 reps/side", sec: 35, rest: 150, cue: "Pull to one hand while keeping assisting arm straight." },
+      { name: "Renfo: Slow One-Arm Eccentric Negatives (5s Lower)", type: "reps", sets: 3, reps: "2 reps/arm", sec: 35, rest: 120, cue: "Control a 5-second descent all the way to active dead hang." }
+    ],
+    cooldown: [
+      { name: "Forearm Flexor Stretch", type: "timer", sets: 1, sec: 90, rest: 0, cue: "45s per side." },
+      { name: "Kneeling Overhead Lat Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Lengthen lats." },
+      { name: "Supine Nasal Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Cool-down breathing." }
+    ]
+  }
+};
+
+const TIER4_DB = {
+  "4A": {
+    label: "4A • Planche Rehab",
+    warmup: [
+      { name: "Gentle Wrist Circles & Finger Pumps", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Pain-free wrist circulation; stop immediately if discomfort exceeds 2/10." },
+      { name: "Quadruped Scapular Push-Ups on Knees", type: "reps", sets: 2, reps: "10 reps", sec: 25, rest: 45, cue: "Low-load serratus and protraction activation." },
+      { name: "Wall Plank Protraction Hold", type: "timer", sets: 2, sec: 15, rest: 45, cue: "Hands on wall at chest height; push away gently." }
+    ],
+    main: [
+      { name: "Floor Plank Protraction Hold (Zero Forward Lean)", type: "timer", sets: 3, sec: 15, rest: 90, cue: "Wrists directly under shoulders, elbows locked, gentle protraction—strictly no Frog Stands." },
+      { name: "Micro-Lean Planche Rocks (1-2\" Shift, 3s Tempo)", type: "reps", sets: 3, reps: "6–8 reps", sec: 30, rest: 90, cue: "Shift shoulders 1–2 inches forward over 3 seconds, then return smoothly." },
+      { name: "Band-Assisted Tuck Planche Hold (or Elevated Kneeling Planche Lean)", type: "timer", sets: 3, sec: 8, rest: 120, cue: "Keep discomfort at or below 2/10; focus on clean tendon loading." }
+    ],
+    cooldown: [
+      { name: "Light Kneeling Wrist Extensor Stretch", type: "timer", sets: 1, sec: 35, rest: 0, cue: "Very mild stretch without forcing end-range." },
+      { name: "Mild Doorway Chest Stretch", type: "timer", sets: 1, sec: 60, rest: 0, cue: "30s per side gentle pec opener." },
+      { name: "Child's Pose Nasal Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Relax shoulders and breathe calmly." }
+    ]
+  },
+  "4B": {
+    label: "4B • Lever Rehab",
+    warmup: [
+      { name: "Foot-Assisted Dead Hang", type: "timer", sets: 2, sec: 20, rest: 45, cue: "Keep toes lightly on floor/box to control traction load." },
+      { name: "Sub-Maximal Scapular Pull-Ups", type: "reps", sets: 2, reps: "8 reps", sec: 25, rest: 45, cue: "Gentle straight-arm depression." },
+      { name: "Hollow Body Hold", type: "timer", sets: 2, sec: 15, rest: 45, cue: "Low-back-pressed core activation." }
+    ],
+    main: [
+      { name: "Active Depressed Hang Hold", type: "timer", sets: 3, sec: 15, rest: 90, cue: "Shoulders pulled down away from ears, elbows locked, zero pain." },
+      { name: "Incline Australian Rows (45° Easy Angle, 3s Lower)", type: "reps", sets: 3, reps: "8–10 reps", sec: 30, rest: 90, cue: "High bar angle for controlled eccentric tendon remodeling." },
+      { name: "Band-Assisted Tuck Front Lever Hold (Band Under Hips)", type: "timer", sets: 3, sec: 8, rest: 120, cue: "Light horizontal lever hold; stop if discomfort exceeds 2/10." }
+    ],
+    cooldown: [
+      { name: "Gentle Forearm Flexor Stretch", type: "timer", sets: 1, sec: 70, rest: 0, cue: "35s per side mild stretch." },
+      { name: "Kneeling Overhead Lat Stretch", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Gentle lat lengthening." },
+      { name: "Supine Nasal Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Parasympathetic recovery." }
+    ]
+  },
+  "4C": {
+    label: "4C • Tendon Reset",
+    warmup: [
+      { name: "Seated Wrist Circles & Finger Flicks", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Increase blood flow to wrists, elbows, and forearms." },
+      { name: "Cat-Cow Spinal Mobilization", type: "timer", sets: 1, sec: 45, rest: 0, cue: "Gentle thoracic and scapular glide." }
+    ],
+    main: [
+      { name: "Kneeling Palm-Lift Pulses (First-Knuckle Raises)", type: "reps", sets: 3, reps: "10 reps", sec: 30, rest: 45, cue: "Lift palms off floor while keeping fingers and first knuckles planted." },
+      { name: "Slow Eccentric Wrist Extensions (4s Lower on Thigh)", type: "reps", sets: 3, reps: "10 reps/arm", sec: 35, rest: 45, cue: "Forearm resting on thigh, lower hand slowly over 4 seconds." },
+      { name: "Supinated & Pronated Wall Push Holds", type: "timer", sets: 2, sec: 20, rest: 45, cue: "Press palms gently into wall with straight elbows in both palm-up and palm-down angles." }
+    ],
+    cooldown: [
+      { name: "Light Reverse Wrist Stretch", type: "timer", sets: 1, sec: 35, rest: 0, cue: "Mild wrist extensor stretch." },
+      { name: "Child's Pose Nasal Breathing", type: "timer", sets: 1, sec: 60, rest: 0, cue: "Full upper-body relaxation." }
+    ]
+  }
+};
+let state = JSON.parse(localStorage.getItem('jh_state_v3') || 'null') || {
+  tier: 'skills',
+  skills: ['handstand', 'planche'],
+  level: 'beginner',
+  eliteSkills: ['fullplanche'],
+  week: 1,
+  activeTabKey: '',
+  theme: 'dark',
+  soundMode: 0,
+  checks: {},
+  logs: []
+};
+
+let currentDrill = null;
+let isTimerRunning = false;
+let wasRunningBeforeHowTo = false;
+
+let timer = {
+  active: false,
+  paused: false,
+  phase: 'READY',
+  exName: '',
+  totalSec: 0,
+  remSec: 0,
+  workSec: 0,
+  restSec: 0,
+  setsLeft: 1,
+  halfSpoken: false,
+  fiveSpoken: false,
+  intervalId: null
+};
+
+let wakeLock = null;
+const CIRCUMFERENCE = 263.89;
+
+const SUN_SVG = `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+const MOON_SVG = `<svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+function saveState() {
+  localStorage.setItem('jh_state_v3', JSON.stringify(state));
+}
+
+async function requestWakeLock() {
+  try {
+    if ('wakeLock' in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    }
+  } catch (e) {}
+}
+
+function releaseWakeLock() {
+  if (wakeLock) {
+    try { wakeLock.release(); } catch (e) {}
+    wakeLock = null;
+  }
+}
+
+function playBeep(freq = 880, dur = 0.14) {
+  if (state.soundMode === 2) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+  
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  document.body.classList.toggle('light', state.theme === 'light');
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('themeBtn').innerHTML = state.theme === 'dark' ? SUN_SVG : MOON_SVG;
+  saveState();
+}
+
+function cycleSound() {
+  state.soundMode = (state.soundMode + 1) % 3;
+  const labels = ['Audio: Voice + Beep', 'Audio: Beep Only', 'Audio: Muted'];
+  document.getElementById('soundLbl').textContent = labels[state.soundMode];
+  saveState();
+}
+
+function switchTab(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.getElementById('nav-' + v).classList.add('active');
+  if (v === 'train') renderWorkout();
+  if (v === 'progress') renderProgress();
+}
+
+function goToWorkoutPlan() {
+  state.activeTabKey = '';
+  saveState();
+  switchTab('train');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setTier(t) {
+  state.tier = t;
+  state.activeTabKey = '';
+  syncSetupUI();
+}
+
+function toggleSkill(sk) {
+  const idx = state.skills.indexOf(sk);
+  if (idx > -1) {
+    if (state.skills.length > 1) state.skills.splice(idx, 1);
+  } else {
+    if (state.skills.length >= 2) state.skills.shift();
+    state.skills.push(sk);
+  }
+  state.activeTabKey = '';
+  syncSetupUI();
+}
+
+function toggleElite(elKey) {
+  const idx = state.eliteSkills.indexOf(elKey);
+  if (idx > -1) {
+    if (state.eliteSkills.length > 1) state.eliteSkills.splice(idx, 1);
+  } else {
+    if (state.eliteSkills.length >= 2) state.eliteSkills.shift();
+    state.eliteSkills.push(elKey);
+  }
+  state.activeTabKey = '';
+  syncSetupUI();
+}
+
+function setLevel(lv) { state.level = lv; syncSetupUI(); }
+function setWeek(wk) { state.week = wk; syncSetupUI(); }
+function selectDayTab(key) { state.activeTabKey = key; saveState(); renderWorkout(); }
+function syncSetupUI() {
+  document.querySelectorAll('#tierGrid .pill').forEach(p => p.classList.toggle('active', p.dataset.val === state.tier));
+  document.querySelectorAll('#skillGrid .pill').forEach(p => p.classList.toggle('active', state.skills.includes(p.dataset.skill)));
+  document.querySelectorAll('#levelGrid .pill').forEach(p => p.classList.toggle('active', p.dataset.val === state.level));
+  document.querySelectorAll('#eliteGrid .pill').forEach(p => p.classList.toggle('active', state.eliteSkills.includes(p.dataset.elite)));
+  document.querySelectorAll('#weekGrid .pill').forEach(p => p.classList.toggle('active', Number(p.dataset.val) === state.week));
+
+  document.getElementById('skillPickerCard').classList.toggle('hidden', state.tier !== 'skills');
+  document.getElementById('levelPickerCard').classList.toggle('hidden', state.tier !== 'skills');
+  document.getElementById('elitePickerCard').classList.toggle('hidden', state.tier !== 'elite');
+
+    document.getElementById('skillCountLbl').textContent = `${state.skills.length} Selected (1–2)`;
+
+  document.getElementById('eliteCountLbl').textContent = `${state.eliteSkills.length} Selected`;
+
+  const tierNames = {
+    foundation: 'Tier 1: Foundation',
+    skills: `Skill Builder • ${state.level.charAt(0).toUpperCase() + state.level.slice(1)}`,
+    elite: 'Tier 3: Elite Mode',
+    recovery: 'Tier 4: Recovery Mode'
+  };
+  document.getElementById('hdrSummary').textContent = `Week ${state.week} • ${tierNames[state.tier]}`;
+  saveState();
+}
+function getAvailableSessions() {
+  const days = [
+    { dayNum: 1, dayTag: 'MON (DAY 1)', role: 'Volume & Alignment' },
+    { dayNum: 2, dayTag: 'TUE (DAY 2)', role: 'Volume & Control' },
+    { dayNum: 4, dayTag: 'THU (DAY 4)', role: 'Intensity & Tendon' },
+    { dayNum: 5, dayTag: 'FRI (DAY 5)', role: 'Intensity & Power' }
+  ];
+
+  if (state.tier === 'foundation') {
+    const keys = ['1A', '1B', '1C', '1D'];
+    return days.map((d, i) => ({
+      key: `d${d.dayNum}_${keys[i]}`,
+      dayTag: d.dayTag,
+      role: d.role,
+      label: TIER1_DB[keys[i]].label,
+      data: TIER1_DB[keys[i]]
+    }));
+  }
+
+  if (state.tier === 'skills') {
+    const list = state.skills.length ? state.skills : ['handstand'];
+    return days.map((d, i) => {
+      const sk = list[i % list.length];
+      const fam = TIER2_DB[sk];
+      const baseData = fam[state.level];
+      const isHeavyDay = i >= 2;
+      const tunedMain = baseData.main.map((ex, idx) => {
+        if (!isHeavyDay) return ex;
+        return {
+          ...ex,
+          name: idx === baseData.main.length - 1 ? `${ex.name} (Day ${d.dayNum} Tendon Focus)` : ex.name,
+          sec: ex.type === 'timer' ? ex.sec + 2 : ex.sec
+        };
+      });
+      return {
+        key: `d${d.dayNum}_${sk}_${state.level}`,
+        dayTag: d.dayTag,
+        role: d.role,
+        label: fam.name,
+        data: { warmup: baseData.warmup, main: tunedMain, cooldown: baseData.cooldown }
+      };
+    });
+  }
+
+  if (state.tier === 'elite') {
+    const list = state.eliteSkills.length ? state.eliteSkills : ['fullplanche'];
+    return days.map((d, i) => {
+      const ek = list[i % list.length];
+      const baseData = TIER3_DB[ek];
+      const isHeavyDay = i >= 2;
+      const tunedMain = baseData.main.map((ex, idx) => {
+        if (!isHeavyDay) return ex;
+        return {
+          ...ex,
+          name: idx === baseData.main.length - 1 ? `${ex.name} (Day ${d.dayNum} Intensity)` : ex.name,
+          sec: ex.type === 'timer' ? ex.sec + 1 : ex.sec
+        };
+      });
+      return {
+        key: `d${d.dayNum}_${ek}`,
+        dayTag: d.dayTag,
+        role: d.role,
+        label: baseData.label,
+        data: { warmup: baseData.warmup, main: tunedMain, cooldown: baseData.cooldown }
+      };
+    });
+  }
+
+  const recKeys = ['4A', '4B', '4C', '4C'];
+  return days.map((d, i) => ({
+    key: `d${d.dayNum}_${recKeys[i]}`,
+    dayTag: d.dayTag,
+    role: d.role,
+    label: i === 3 ? '4D • Full Mobility' : TIER4_DB[recKeys[i]].label,
+    data: TIER4_DB[recKeys[i]]
+  }));
+}
+
+
+
+
+function applyProgressiveOverload(drills) {
+  const bonusSec = (state.tier === 'recovery' || state.week <= 1) ? 0 : (state.week - 1) * 2;
+  return drills.map(ex => ({
+    ...ex,
+    sec: (ex.type === 'timer' && ex.sec) ? ex.sec + bonusSec : ex.sec
+  }));
+}
+
+function renderWorkout() {
+  const sessions = getAvailableSessions();
+  const tabsEl = document.getElementById('dayTabs');
+  const overviewEl = document.getElementById('phaseOverviewArea');
+  const area = document.getElementById('workoutPlanArea');
+  tabsEl.innerHTML = '';
+  if (overviewEl) overviewEl.innerHTML = '';
+  area.innerHTML = '';
+
+  if (!sessions.length) return;
+  if (!sessions.some(s => s.key === state.activeTabKey)) {
+    state.activeTabKey = sessions[0].key;
+  }
+
+  sessions.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'day-tab' + (s.key === state.activeTabKey ? ' active' : '');
+            const shortTag = s.dayTag.replace(' (DAY ', ' • D').replace(')', '');
+    btn.innerHTML = `<span class="day-tab-top">${shortTag}</span><span class="day-tab-sub">${s.label}</span>`;
+
+
+    btn.onclick = () => selectDayTab(s.key);
+    tabsEl.appendChild(btn);
+  });
+
+  const activeSession = sessions.find(s => s.key === state.activeTabKey) || sessions[0];
+  const plan = {
+    warmup: activeSession.data.warmup,
+    main: applyProgressiveOverload(activeSession.data.main),
+    cooldown: activeSession.data.cooldown
+  };
+  const phases = [
+    { key: 'warm', short: 'Warm-Up', capCls: 'cap-warm', title: '1. Warm-Up (Joint & Tendon Prep)', cls: 'phase-warm', list: plan.warmup },
+    { key: 'main', short: 'Main', capCls: 'cap-main', title: '2. Main Workout', cls: 'phase-main', list: plan.main },
+    { key: 'cool', short: 'Cool-Down', capCls: 'cap-cool', title: '3. Cool-Down & Decompression', cls: 'phase-cool', list: plan.cooldown }
+  ];
+
+  // Calculate total sets & live completion percentage (0% -> 100%)
+  let totalSets = 0;
+  let completedSets = 0;
+  phases.forEach(ph => {
+    ph.list.forEach((ex, idx) => {
+      const sets = ex.sets || 1;
+      totalSets += sets;
+      const checkId = `w${state.week}_${activeSession.key}_${ph.key}_${idx}`;
+      const doneForEx = state.checks[checkId] ? sets : (state.setProgress?.[checkId] || 0);
+      completedSets += Math.min(sets, doneForEx);
+    });
+  });
+  const totalPct = totalSets ? Math.round((completedSets / totalSets) * 100) : 0;
+
+  if (overviewEl) {
+    const wrap = document.createElement('div');
+    wrap.className = 'phase-overview';
+
+    // Overall Workout Completion Card + Single Starter Button
+    const statusCard = document.createElement('div');
+    statusCard.className = 'card';
+    statusCard.style.marginBottom = '10px';
+    statusCard.innerHTML = `
+      <div class="section-label" style="margin-bottom:6px;">
+        <span>Workout Completion</span>
+        <span style="color:var(--accent);font-size:0.85rem;">${totalPct}% Complete</span>
+      </div>
+      <div style="height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-bottom:10px;">
+        <div style="height:100%;width:${totalPct}%;background:var(--accent);border-radius:999px;transition:width 0.3s ease;"></div>
+      </div>
+      <button class="primary-btn" style="margin-top:0;" onclick="startGuidedWorkout()">
+        ${totalPct === 100 ? 'Workout 100% Complete — Restart Session' : (totalPct > 0 ? `Resume Workout (${totalPct}% Done)` : 'Start Full Workout')}
+      </button>
+    `;
+    wrap.appendChild(statusCard);
+
+    phases.forEach(ph => {
+      let phTotal = 0;
+      let phDone = 0;
+      ph.list.forEach((ex, idx) => {
+        const sets = ex.sets || 1;
+        phTotal += sets;
+        const checkId = `w${state.week}_${activeSession.key}_${ph.key}_${idx}`;
+        phDone += state.checks[checkId] ? sets : (state.setProgress?.[checkId] || 0);
+      });
+      const pct = phTotal ? Math.round((phDone / phTotal) * 100) : 0;
+      const cap = document.createElement('div');
+      cap.className = `phase-capsule ${ph.capCls}`;
+      cap.innerHTML = `<div class="phase-capsule-fill" style="width:${pct}%"></div><span>${ph.short}</span><span>${pct}%</span>`;
+      wrap.appendChild(cap);
+    });
+    overviewEl.appendChild(wrap);
+  }
+
+  phases.forEach(ph => {
+    const card = document.createElement('div');
+    card.className = `phase-card ${ph.cls}`;
+    card.innerHTML = `<div class="phase-head"><span class="phase-title">${ph.title}</span><span class="phase-count">${ph.list.length} Drills</span></div>`;
+
+    ph.list.forEach((ex, idx) => {
+      const checkId = `w${state.week}_${activeSession.key}_${ph.key}_${idx}`;
+      const sets = ex.sets || 1;
+      const doneSets = state.checks[checkId] ? sets : (state.setProgress?.[checkId] || 0);
+      const isDone = doneSets >= sets;
+      const targetStr = ex.type === 'reps' ? `${sets} × ${ex.reps}` : `${sets} × ${ex.sec}s Hold`;
+      const restStr = ex.rest ? ` • Rest ${ex.rest}s` : '';
+      const setBadge = (!isDone && doneSets > 0) ? ` • ${doneSets}/${sets} sets` : '';
+
+      const row = document.createElement('div');
+      row.className = 'ex-item' + (isDone ? ' done' : '');
+
+      const left = document.createElement('div');
+      left.className = 'ex-left';
+
+      const chk = document.createElement('button');
+      chk.className = 'ex-check' + (isDone ? ' checked' : '');
+      chk.textContent = isDone ? '✓' : '';
+      chk.onclick = () => toggleCheck(checkId, sets);
+
+      const info = document.createElement('div');
+      info.innerHTML = `<div class="ex-name">${ex.name}</div><div class="ex-meta">${targetStr}${restStr}${setBadge}</div>`;
+
+      left.appendChild(chk);
+      left.appendChild(info);
+
+      const btns = document.createElement('div');
+      btns.className = 'ex-btns';
+
+      const howBtn = document.createElement('button');
+      howBtn.className = 'mini-btn';
+      howBtn.textContent = 'ⓘ How To';
+      howBtn.onclick = () => {
+        currentDrill = { name: ex.name, desc: ex.cue };
+        openHowTo();
+      };
+
+      btns.appendChild(howBtn);
+      row.appendChild(left);
+      row.appendChild(btns);
+      card.appendChild(row);
+    });
+
+    area.appendChild(card);
+  });
+}
+
+
+function toggleCheck(id) {
+  state.checks[id] = !state.checks[id];
+  saveState();
+  renderWorkout();
+}
+
+function pauseTimer() {
+  if (!timer.active || timer.paused) return;
+  timer.paused = true;
+  isTimerRunning = false;
+  document.getElementById('pauseBtn').textContent = 'Resume';
+  updateTimerUI();
+}
+
+function startTimer() {
+  if (!timer.active || !timer.paused) return;
+  timer.paused = false;
+  isTimerRunning = true;
+  document.getElementById('pauseBtn').textContent = 'Pause';
+  updateTimerUI();
+}
+
+function togglePause() {
+  if (!timer.active) return;
+  if (timer.paused) startTimer();
+  else pauseTimer();
+}
+
+
+  function toggleCheck(id, sets = 1) {
+  if (!state.setProgress) state.setProgress = {};
+  const next = !state.checks[id];
+  state.checks[id] = next;
+  state.setProgress[id] = next ? sets : 0;
+  saveState();
+  renderWorkout();
+}
+
+function unlockAndroidVoice() {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+    const u = new SpeechSynthesisUtterance('Voice ready');
+    window._jhUtterance = u;
+    u.rate = 1.05;
+    u.volume = 1.0;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function speak(text) {
+  if (state.soundMode !== 0 || !text) return;
+  try {
+    if (!('speechSynthesis' in window)) return;
+    if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+    const u = new SpeechSynthesisUtterance(String(text));
+    window._jhUtterance = u;
+    u.rate = 1.02;
+    u.pitch = 1.0;
+    u.volume = 1.0;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+
+
+function startGuidedWorkout() {
+  unlockAndroidVoice();
+  playBeep(880, 0.12);
+  if (!state.setProgress) state.setProgress = {};
+
+  const sessions = getAvailableSessions();
+  const activeSession = sessions.find(s => s.key === state.activeTabKey) || sessions[0];
+  if (!activeSession) return;
+
+  const plan = {
+    warmup: activeSession.data.warmup,
+    main: applyProgressiveOverload(activeSession.data.main),
+    cooldown: activeSession.data.cooldown
+  };
+
+  const phases = [
+    { key: 'warm', list: plan.warmup },
+    { key: 'main', list: plan.main },
+    { key: 'cool', list: plan.cooldown }
+  ];
+
+  guidedQueue = [];
+  phases.forEach(ph => {
+    ph.list.forEach((ex, idx) => {
+      const checkId = `w${state.week}_${activeSession.key}_${ph.key}_${idx}`;
+      const sets = ex.sets || 1;
+      const doneSets = state.checks[checkId] ? sets : (state.setProgress[checkId] || 0);
+      if (doneSets < sets) {
+        guidedQueue.push({ ex, checkId, sets, startSet: doneSets + 1 });
+      }
+    });
+  });
+
+  if (!guidedQueue.length) {
+    phases.forEach(ph => {
+      ph.list.forEach((ex, idx) => {
+        const checkId = `w${state.week}_${activeSession.key}_${ph.key}_${idx}`;
+        state.checks[checkId] = false;
+        state.setProgress[checkId] = 0;
+        guidedQueue.push({ ex, checkId, sets: ex.sets || 1, startSet: 1 });
+      });
+    });
+    saveState();
+    renderWorkout();
+  }
+
+  guidedIndex = 0;
+  runCurrentGuidedDrill();
+}
+
+function runCurrentGuidedDrill() {
+  if (guidedIndex >= guidedQueue.length) {
+    speak('Workout 100 percent complete. Great session.');
+    playBeep(1040, 0.35);
+    quitTimer(true);
+    renderWorkout();
+    return;
+  }
+  const item = guidedQueue[guidedIndex];
+  const remainingSets = item.sets - (item.startSet - 1);
+  startExerciseTimer(item.ex, item.checkId, item.sets, remainingSets);
+}
+  function skipToPrevStep() {
+  unlockAndroidVoice();
+  if (guidedQueue && guidedQueue.length > 0) {
+    if (guidedIndex > 0) {
+      guidedIndex--;
+    }
+    runCurrentGuidedDrill();
+  } else {
+    restartTimer();
+  }
+}
+
+function skipToNextStep() {
+  unlockAndroidVoice();
+  if (guidedQueue && guidedQueue.length > 0) {
+    guidedIndex++;
+    runCurrentGuidedDrill();
+  } else {
+    quitTimer(false);
+  }
+}
+
+function pauseTimer() {
+  if (!timer.active || timer.paused) return;
+  timer.paused = true;
+  isTimerRunning = false;
+  document.getElementById('pauseBtn').textContent = 'Resume';
+  updateTimerUI();
+}
+
+function startTimer() {
+  if (!timer.active || !timer.paused) return;
+  unlockAndroidVoice();
+  timer.paused = false;
+  isTimerRunning = true;
+  document.getElementById('pauseBtn').textContent = 'Pause';
+  updateTimerUI();
+}
+
+function togglePause() {
+  if (!timer.active) return;
+  if (timer.paused) startTimer();
+  else pauseTimer();
+}
+
+function openHowTo() {
+  if (!currentDrill) return;
+  if (isTimerRunning) {
+    wasRunningBeforeHowTo = true;
+    pauseTimer();
+  } else {
+    wasRunningBeforeHowTo = false;
+  }
+  document.getElementById('howToTitle').textContent = currentDrill.name;
+  document.getElementById('howToBody').textContent = currentDrill.desc;
+  document.getElementById('howToModal').classList.add('show');
+}
+
+function closeHowTo() {
+  document.getElementById('howToModal').classList.remove('show');
+  if (wasRunningBeforeHowTo) {
+    wasRunningBeforeHowTo = false;
+    startTimer();
+  }
+}
+
+function openAbout() { document.getElementById('aboutModal').classList.add('show'); }
+function closeAbout() { document.getElementById('aboutModal').classList.remove('show'); }
+
+function startExerciseTimer(ex, checkId = '', totalSets = 1, setsLeft = 1) {
+  clearInterval(timer.intervalId);
+  currentDrill = { name: ex.name, desc: ex.cue };
+  timer.active = true;
+  timer.paused = false;
+  isTimerRunning = true;
+  timer.exName = ex.name;
+  timer.checkId = checkId;
+  timer.totalSets = totalSets;
+  timer.setsLeft = setsLeft;
+
+  if (ex.type === 'reps') {
+    timer.workSec = ex.sec || 30;
+    timer.restSec = ex.rest || 60;
+    beginPhase('WORK', timer.workSec, `${ex.name}, ${ex.reps}`);
+  } else {
+    timer.workSec = ex.sec || 20;
+    timer.restSec = ex.rest || 60;
+    beginPhase('READY', 10, `Get ready for ${ex.name}`);
+  }
+
+  document.getElementById('timerFloat').classList.add('show');
+  document.getElementById('pauseBtn').textContent = 'Pause';
+  requestWakeLock();
+  timer.intervalId = setInterval(tickTimer, 1000);
+}
+
+function recordCompletedSet() {
+  if (!timer.checkId) return;
+  if (!state.setProgress) state.setProgress = {};
+  const completedNow = timer.totalSets - timer.setsLeft;
+  state.setProgress[timer.checkId] = Math.min(timer.totalSets, completedNow);
+  if (completedNow >= timer.totalSets) {
+    state.checks[timer.checkId] = true;
+  }
+  saveState();
+  renderWorkout();
+}
+
+function beginPhase(phase, seconds, customSpeech = '') {
+  timer.phase = phase;
+  timer.totalSec = seconds;
+  timer.remSec = seconds;
+  timer.halfSpoken = false;
+  timer.fiveSpoken = false;
+  updateTimerUI();
+  if (phase === 'READY') { speak(customSpeech || 'Get ready'); playBeep(660, 0.15); }
+  if (phase === 'WORK') { speak(customSpeech || 'Hold'); playBeep(980, 0.22); }
+  if (phase === 'REST') { speak(customSpeech || 'Rest'); playBeep(520, 0.2); }
+}
+
+function tickTimer() {
+  if (!timer.active || timer.paused) return;
+  timer.remSec--;
+
+  if (timer.remSec > 0 && timer.remSec <= 3) {
+    speak(String(timer.remSec));
+    playBeep(740, 0.1);
+  }
+
+  if (timer.phase === 'WORK') {
+    const half = Math.floor(timer.totalSec / 2);
+    if (!timer.halfSpoken && timer.totalSec >= 10 && timer.remSec === half) {
+      timer.halfSpoken = true;
+      speak('Halfway there');
+      playBeep(820, 0.12);
+    }
+    if (!timer.fiveSpoken && timer.totalSec > 8 && timer.remSec === 5) {
+      timer.fiveSpoken = true;
+      speak('Five seconds');
+    }
+  }
+  if (timer.phase === 'REST' && !timer.fiveSpoken && timer.remSec === 5) {
+    timer.fiveSpoken = true;
+    speak('Five seconds, get ready');
+    playBeep(740, 0.12);
+  }
+
+
+  if (timer.remSec <= 0) {
+    if (timer.phase === 'READY') {
+      beginPhase('WORK', timer.workSec, 'Hold');
+    } else if (timer.phase === 'WORK') {
+      timer.setsLeft--;
+      recordCompletedSet();
+
+      if (timer.setsLeft > 0) {
+        if (timer.restSec > 0) {
+          beginPhase('REST', timer.restSec, 'Set complete. Rest');
+        } else {
+          beginPhase('WORK', timer.workSec, 'Next set');
+        }
+      } else {
+        guidedIndex++;
+        if (guidedIndex < guidedQueue.length) {
+          const nextItem = guidedQueue[guidedIndex];
+                   if (timer.restSec > 0) {
+            timer.nextDrillPending = true;
+            beginPhase('REST', Math.min(timer.restSec, 60), `Drill complete. Rest before ${nextItem.ex.name}`);
+          } else {
+            runCurrentGuidedDrill();
+          }
+        } else {
+          runCurrentGuidedDrill();
+        }
+        return;
+      }
+    } else if (timer.phase === 'REST') {
+      if (timer.nextDrillPending) {
+        timer.nextDrillPending = false;
+        runCurrentGuidedDrill();
+        return;
+      }
+      beginPhase('WORK', timer.workSec, 'Hold');
+    }
+  }
+  updateTimerUI();
+}
+
+function updateTimerUI() {
+  const setNum = Math.min(timer.totalSets || 1, (timer.totalSets - timer.setsLeft) + 1);
+ 
+
+  document.getElementById('timerExName').textContent = `${timer.exName} (Set ${setNum}/${timer.totalSets || 1})`;
+  document.getElementById('timerPhaseLbl').textContent = timer.paused ? 'PAUSED' : timer.phase;
+  const mins = String(Math.floor(timer.remSec / 60)).padStart(2, '0');
+  const secs = String(timer.remSec % 60).padStart(2, '0');
+  document.getElementById('timerDigits').textContent = `${mins}:${secs}`;
+  const ratio = timer.totalSec > 0 ? timer.remSec / timer.totalSec : 0;
+  const offset = CIRCUMFERENCE * (1 - ratio);
+  const ring = document.getElementById('ringFg');
+  ring.style.strokeDashoffset = offset;
+  ring.style.stroke = timer.phase === 'READY' ? 'var(--warm)' : (timer.phase === 'REST' ? 'var(--cool)' : 'var(--accent)');
+}
+
+function restartTimer() {
+  if (!timer.active) return;
+  timer.paused = false;
+  isTimerRunning = true;
+  document.getElementById('pauseBtn').textContent = 'Pause';
+  beginPhase('READY', 10, 'Get ready');
+}
+
+function quitTimer(silent = false) {
+  if (!silent && timer.active && !confirm('End active workout timer?')) return;
+  clearInterval(timer.intervalId);
+  timer.active = false;
+  timer.paused = false;
+  timer.nextDrillPending = false;
+  isTimerRunning = false;
+  wasRunningBeforeHowTo = false;
+  document.getElementById('timerFloat').classList.remove('show');
+  releaseWakeLock();
+}
+
+  function renderProgress() {
+  const count = Object.values(state.checks).filter(Boolean).length;
+  document.getElementById('progressSummary').textContent = `${count} drills checked off across your 4-week block.`;
+  const list = document.getElementById('holdLogsList');
+  list.innerHTML = '';
+  state.logs.slice().reverse().forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'log-entry';
+    row.innerHTML = `<span><strong>${item.skill}</strong> &bull; ${item.date}</span><span class="log-val">${item.val}</span>`;
+    list.appendChild(row);
+  });
+}
+
+function saveHoldLog() {
+  const s = document.getElementById('logSkillIn').value.trim();
+  const v = document.getElementById('logTimeIn').value.trim();
+  if (!s || !v) return;
+  const d = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  state.logs.push({ skill: s, val: v, date: d });
+  document.getElementById('logSkillIn').value = '';
+  document.getElementById('logTimeIn').value = '';
+  saveState();
+  renderProgress();
+}
+
+function resetChecks() {
+  state.checks = {};
+  state.setProgress = {};
+  saveState();
+  renderProgress();
+}
+
+
+
+if (state.theme === 'light') {
+  document.body.classList.add('light');
+  document.documentElement.setAttribute('data-theme', 'light');
+  document.getElementById('themeBtn').innerHTML = MOON_SVG;
+} else {
+  document.getElementById('themeBtn').innerHTML = SUN_SVG;
+}
+
+const soundLabels = ['Audio: Voice + Beep', 'Audio: Beep Only', 'Audio: Muted'];
+document.getElementById('soundLbl').textContent = soundLabels[state.soundMode || 0];
+function exportAppIcon() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const svgData = `<svg xmlns="http://w3.org" width="512" height="512" viewBox="0 0 120 120">
+    <rect width="120" height="120" fill="#0d1015"/>
+    <polygon points="60,8 108,35 108,85 60,112 12,85 12,35" fill="#151922" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M51 34 H41 V68 L31 62 V53 H22 V67 L46 82 L51 79 Z M69 34 V82 H79 V62 H89 V82 H98 V34 H89 V53 H79 V34 Z" fill="#ffffff"/>
+  </svg>`;
+  const img = new Image();
+  img.onload = () => {
+    ctx.drawImage(img, 0, 0, 512, 512);
+    const a = document.createElement('a');
+    a.download = 'justhold-icon-512.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgData);
+}
+
+function exportAppIcon() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const svgData = `<svg xmlns="http://w3.org" width="512" height="512" viewBox="0 0 120 120">
+    <rect width="120" height="120" fill="#0d1015"/>
+    <polygon points="60,8 108,35 108,85 60,112 12,85 12,35" fill="#151922" stroke="#ffffff" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M51 34 H41 V68 L31 62 V53 H22 V67 L46 82 L51 79 Z M69 34 V82 H79 V62 H89 V82 H98 V34 H89 V53 H79 V34 Z" fill="#ffffff"/>
+  </svg>`;
+  const img = new Image();
+  img.onload = () => {
+    ctx.drawImage(img, 0, 0, 512, 512);
+    const a = document.createElement('a');
+    a.download = 'justhold-icon-512.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgData);
+}
+syncSetupUI();
+renderWorkout();
+</script>
+</body>
+</html>

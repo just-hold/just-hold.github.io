@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JUST HOLD — Master Your Bodyweight | Built in Jamaica</title>
+  <meta name="description" content="Structured static hold progressions, spoken voice countdowns, a 4-day anti-burnout weekly split, and automatic 4-week progressive overload—100% free & offline.">
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-512.png">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-2: #161f33;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --cobalt: #3b82f6;
+      --cobalt-hover: #2563eb;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --btn-radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #000;
+      object-fit: cover;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--btn-radius);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--cobalt-hover);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .poster-wrap {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .poster-wrap img {
+      width: 100%;
+      display: block;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .tag-amber { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+    .tag-cobalt { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
+    .tag-emerald { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Showcase */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .showcase-card img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      object-position: top;
+      background: #080b12;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .showcase-body {
+      padding: 20px;
+    }
+
+    .showcase-body h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+    }
+
+    .showcase-body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Pricing / Access */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(59, 130, 246, 0.5);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, var(--surface) 100%);
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 10px 0 18px;
+    }
+
+    .price span {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .feature-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.94rem;
+      color: #d1d5db;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* E-Book Banner */
+    .ebook-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .ebook-box h2 {
+      font-size: 1.7rem;
+      margin: 10px 0 12px;
+    }
+
+    .ebook-box p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 22px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 16px;
+      margin-top: 10px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Always-on Install Prompt Banner / Modal */
+    .install-banner {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 480px;
+      background: rgba(17, 24, 39, 0.97);
+      border: 1px solid rgba(59, 130, 246, 0.55);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(14px);
+    }
+
+    .install-banner-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .install-banner-top img {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #000;
+      flex-shrink: 0;
+    }
+
+    .install-banner-text h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .install-banner-text p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    .install-banner-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .install-banner-actions .btn {
+      flex: 1;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      border-radius: 10px;
+    }
+
+    .install-steps-hint {
+      display: none;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    /* Keep Netlify drag-and-drop badge from overlapping install banner */
+    [data-netlify-deploy-id],
+    iframe[src*="netlify"] {
+      bottom: 140px !important;
+      z-index: 40 !important;
+    }
+
+    @media (max-width: 540px) {
+      .nav-actions .btn-secondary {
+        display: none;
+      }
+      .hero-buttons .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="icon-512.png" alt="JUST HOLD Logo" class="brand-icon">
+        <span>JUST HOLD</span>
+      </a>
+      <div class="nav-actions">
+        <a href="ebook.pdf" download class="btn btn-secondary btn-sm">Preview Free E-Book</a>
+        <a href="app.html" class="btn btn-primary btn-sm">Get the App</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Built in Jamaica • 100% Free &amp; Offline Calisthenics System</div>
+      <h1>Master Your Bodyweight. One Hold at a Time.</h1>
+      <p>Structured static hold progressions, spoken voice countdowns, a 4-day anti-burnout weekly split, and automatic 4-week progressive overload—all inside one lightweight offline app.</p>
+      <div class="hero-buttons">
+        <a href="app.html" class="btn btn-primary">Launch Free App (All 20 Modules)</a>
+        <a href="ebook.pdf" download class="btn btn-secondary">Download Free E-Book (PDF)</a>
+      </div>
+      <p class="hero-note">100% Free Forever • Tap "Add to Home Screen" in your browser to install offline now (Google Play version in final testing).</p>
+      <div class="poster-wrap">
+        <img src="install-guide.png" alt="Install JUST HOLD on Your Phone — Android Chrome and iPhone Safari Steps">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-tag tag-amber">3-Phase Guided Sessions</span>
+          <h3>3-Phase Guided Sessions</h3>
+          <p>Every session guides you through Amber Warm-Up, Cobalt Main Work, and Emerald Cool-Down with live 0%–100% completion tracking.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-cobalt">Hands-Free Voice Timer</span>
+          <h3>Voice-Guided Radial Timer</h3>
+          <p>Hands-free spoken cues call out exercise names, "Get ready", "Halfway there", and "3, 2, 1" countdowns so you never watch the clock.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag tag-emerald">Joint &amp; Tendon Care</span>
+          <h3>4-Day Anti-Burnout Split</h3>
+          <p>Train Mon, Tue, Thu &amp; Fri with dedicated Wed &amp; Sat–Sun recovery days to protect wrists, elbows, and shoulders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>Inside the JUST HOLD System</h2>
+        <p>Engineered in St. Andrew Parish, Jamaica for beginners, skill athletes, and tendon recovery.</p>
+      </div>
+      <div class="showcase-grid">
+        <div class="showcase-card">
+          <img src="image_HkA37P.png" alt="JUST HOLD Dark Mode Live Workout Timer & 3-Phase Progress Bars">
+          <div class="showcase-body">
+            <h3>Dark Mode — 3-Phase Workout Engine</h3>
+            <p>Obsidian dark interface with floating radial countdown timer and real-time Warm-Up, Main, and Cool-Down tracking.</p>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <img src="image_wRWZFQ.png" alt="JUST HOLD Light Mode Live Workout Timer & 3-Phase Progress Bars">
+          <div class="showcase-body">
+            <h3>Crisp Light Mode — Outdoor Ready</h3>
+            <p>One-tap theme toggle designed for high-visibility training outdoors, in bright gyms, or at home.</p>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <img src="hands-free-timer.png" alt="Voice-Guided Radial Countdown Timer">
+          <div class="showcase-body">
+            <h3>Train 100% Hands-Free</h3>
+            <p>Spoken exercise cues, 50% halfway alerts, and 3-2-1 countdowns keep your form locked in.</p>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <img src="built-on-science.png" alt="Built on Experience. Backed by Science.">
+          <div class="showcase-body">
+            <h3>Sports Science &amp; Tendon Pacing</h3>
+            <p>Structured 4-tier progressions built around how connective tissue actually adapts.</p>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <img src="out-with-old.png" alt="Tier 4 Recovery Mode & 4-Day Split">
+          <div class="showcase-body">
+            <h3>Tier 4 Injury Recovery Mode</h3>
+            <p>Rebuild wrist, elbow, and shoulder tolerance safely back to peak bodyweight strength.</p>
+          </div>
+        </div>
+        <div class="showcase-card">
+          <img src="why-just-hold.png" alt="Why JUST HOLD Stands Out">
+          <div class="showcase-body">
+            <h3>Built for Real Progress</h3>
+            <p>Zero screen tapping, zero rushed reps, and zero random daily burnout circuits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>Everything Unlocked — Zero Paywalls</h2>
+        <p>Full access to every module, voice cue, and recovery protocol at $0 forever.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div>
+            <span class="card-tag tag-cobalt">Foundation &amp; Voice Engine</span>
+            <h3>Start Training Today</h3>
+            <div class="price">$0 <span>Forever</span></div>
+            <ul class="feature-list">
+              <li><strong>Tier 1 Foundation:</strong> Push, Pull, Core &amp; Legs</li>
+              <li><strong>2A. Handstand:</strong> Beginner to Advanced</li>
+              <li><strong>Full Timer &amp; Voice Cues:</strong> 100% offline</li>
+              <li><strong>4-Day Weekly Split</strong> &amp; Progress Logger</li>
+            </ul>
+          </div>
+          <a href="app.html" class="btn btn-secondary">Open Free App</a>
+        </div>
+        <div class="pricing-card featured">
+          <div>
+            <span class="card-tag tag-emerald">All 20 Modules Unlocked</span>
+            <h3>Complete JUST HOLD System</h3>
+            <div class="price">$0 <span>100% Free • Zero Subscriptions</span></div>
+            <ul class="feature-list">
+              <li><strong>All 6 Skill Ladders:</strong> Planche, Front Lever, Muscle-Up, HSPU, Press &amp; Handstand</li>
+              <li><strong>Tier 3 Elite Mode:</strong> Full Planche, Maltese, Iron Cross, Hefesto &amp; OAP</li>
+              <li><strong>Tier 4 Recovery Mode:</strong> Tendon &amp; joint rehab</li>
+              <li><strong>Instant Browser &amp; Offline Access:</strong> No unlock code required</li>
+            </ul>
+          </div>
+          <a href="app.html" class="btn btn-primary">Launch Full System Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="ebook-box">
+        <span class="card-tag tag-amber">Free Training Guide • 5 Chapters</span>
+        <h2>From Zero to Elite Holds (Deluxe E-Book)</h2>
+        <p>Learn the 3× tendon adaptation rule, why sub-maximal holds beat training to failure, the 4-day anti-burnout split, and a full sample 3-phase session—100% free.</p>
+        <a href="ebook.pdf" download class="btn btn-primary">Download Free PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 JUST HOLD. All Rights Reserved. • Built in St. Andrew Parish, Jamaica</p>
+      <div class="footer-links">
+        <a href="https://instagram.com/_justholdofficial" target="_blank" rel="noopener">IG: @_justholdofficial</a>
+        <span>•</span>
+        <a href="https://tiktok.com/@justholdofficial" target="_blank" rel="noopener">TikTok: @justholdofficial</a>
+        <span>•</span>
+        <a href="privacy.html">Privacy Policy</a>
+        <span>•</span>
+        <a href="mailto:justholdtraining@gmail.com">justholdtraining@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="jhInstallBanner" class="install-banner" role="dialog" aria-label="Install JUST HOLD App">
+    <div class="install-banner-top">
+      <img src="icon-512.png" alt="JUST HOLD Icon">
+      <div class="install-banner-text">
+        <h4>Install JUST HOLD App</h4>
+        <p>Add to your home screen for 100% offline training—no App Store needed.</p>
+      </div>
+    </div>
+    <div id="jhInstallSteps" class="install-steps-hint">
+      <strong>Android (Chrome):</strong> Tap <strong>⋮</strong> (top right) → <strong>Install and create shortcut</strong> → <strong>Install page as app</strong>.<br>
+      <strong>iPhone (Safari):</strong> Tap <strong>Share (↑)</strong> → <strong>Add to Home Screen</strong>.
+    </div>
+    <div class="install-banner-actions">
+      <button id="jhInstallBtn" type="button" class="btn btn-primary">Install App Now</button>
+      <button id="jhDismissBtn" type="button" class="btn btn-secondary">Not Now</button>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    const banner = document.getElementById('jhInstallBanner');
+    const installBtn = document.getElementById('jhInstallBtn');
+    const dismissBtn = document.getElementById('jhDismissBtn');
+    const stepsHint = document.getElementById('jhInstallSteps');
+
+    // Hide banner only if already running inside the installed standalone app
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+      if (banner) banner.style.display = 'none';
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (banner) banner.style.display = 'flex';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (outcome === 'accepted') {
+          banner.style.display = 'none';
+        }
+      } else {
+        // Fallback when Chrome blocks auto-reprompt after an earlier install/uninstall or on iOS Safari
+        stepsHint.style.display = 'block';
+        installBtn.textContent = 'Follow Steps Above ↑';
+      }
+    });
+
+    dismissBtn.addEventListener('click', () => {
+      banner.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
