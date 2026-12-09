@@ -168,7 +168,6 @@ window.EXERCISE_DIAGRAMS = {
   'bicep tendon': 'diagrams/bicep-tendon-supinated-lean.png'
 };
 
-window.getExerciseDiagram = function(name) {
 
 
 window.getExerciseDiagram = function(name) {

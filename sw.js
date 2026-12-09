@@ -1,4 +1,4 @@
-const CACHE_NAME = 'justhold-v5';
+const CACHE_NAME = 'justhold-v6';
 const ASSETS = [
   '/',
   '/index.html',
