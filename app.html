@@ -1048,6 +1048,7 @@ iframe[src*="netlify"] {
         <svg class="ui-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
+    <div id="howToDiagram"></div>
     <p id="howToBody" class="modal-body-text"></p>
     <button class="primary-btn" onclick="closeHowTo()">Got It &amp; Resume</button>
   </div>
@@ -2268,6 +2269,10 @@ function openHowTo() {
     wasRunningBeforeHowTo = false;
   }
   document.getElementById('howToTitle').textContent = currentDrill.name;
+  const diagEl = document.getElementById('howToDiagram');
+  if (diagEl) {
+    diagEl.innerHTML = window.getExerciseDiagram ? window.getExerciseDiagram(currentDrill.name) : '';
+    }
   document.getElementById('howToBody').textContent = currentDrill.desc;
   document.getElementById('howToModal').classList.add('show');
 }
@@ -2526,5 +2531,143 @@ function exportAppIcon() {
 syncSetupUI();
 renderWorkout();
 </script>
+  <div id="jhBackupBar" style="max-width:480px;margin:18px auto 90px;padding:14px 16px;border-radius:14px;background:#111827;border:1px solid #1F2937;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+  <div style="text-align:left;">
+    <div style="font-size:13px;font-weight:800;color:#F9FAFB;">Progress Backup</div>
+    <div style="font-size:11px;color:#9CA3AF;">Save or restore your tiers &amp; streaks</div>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button type="button" onclick="exportJhBackup()" style="padding:8px 12px;border-radius:10px;border:1px solid #3B82F6;background:rgba(59,130,246,0.15);color:#60A5FA;font-size:12px;font-weight:700;cursor:pointer;">Export</button>
+    <button type="button" onclick="document.getElementById('jhBackupFile').click()" style="padding:8px 12px;border-radius:10px;border:1px solid #374151;background:#1F2937;color:#E5E7EB;font-size:12px;font-weight:700;cursor:pointer;">Import</button>
+    <input type="file" id="jhBackupFile" accept=".json,application/json" style="display:none;" onchange="importJhBackup(event)">
+  </div>
+</div>
+  <div id="jhOnboardingModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(9,13,22,0.92);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px;">
+  <div style="width:100%;max-width:400px;background:#111827;border:1px solid #1F2937;border-radius:18px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,0.65);text-align:center;color:#F9FAFB;">
+    <div id="jhObBadge" style="display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(59,130,246,0.16);color:#60A5FA;font-size:11px;font-weight:700;letter-spacing:0.08em;margin-bottom:12px;">STEP 1 OF 3</div>
+    <div id="jhObIcon" style="font-size:38px;margin-bottom:10px;">🏆</div>
+    <h3 id="jhObTitle" style="margin:0 0 8px;font-size:20px;font-weight:800;">4 Structured Skill Tiers</h3>
+    <p id="jhObText" style="margin:0 0 20px;font-size:14px;line-height:1.55;color:#9CA3AF;">Start at Foundation and unlock Intermediate, Advanced, and Elite skills as you master each hold and rep target.</p>
+    <div style="display:flex;justify-content:center;gap:6px;margin-bottom:18px;">
+      <span id="jhDot0" style="width:20px;height:6px;border-radius:999px;background:#3B82F6;transition:all .2s;"></span>
+      <span id="jhDot1" style="width:6px;height:6px;border-radius:999px;background:#374151;transition:all .2s;"></span>
+      <span id="jhDot2" style="width:6px;height:6px;border-radius:999px;background:#374151;transition:all .2s;"></span>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button type="button" onclick="closeJhOnboarding()" style="flex:1;padding:12px;border-radius:12px;border:1px solid #374151;background:transparent;color:#9CA3AF;font-weight:700;font-size:14px;cursor:pointer;">Skip</button>
+      <button type="button" id="jhObNextBtn" onclick="nextJhOnboarding()" style="flex:2;padding:12px;border-radius:12px;border:none;background:#3B82F6;color:#FFFFFF;font-weight:700;font-size:14px;cursor:pointer;">Next →</button>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  const slides = [
+    {
+      badge: "STEP 1 OF 3",
+      icon: "🏆",
+      title: "4 Structured Skill Tiers",
+      text: "Start at Foundation and unlock Intermediate, Advanced, and Elite calisthenics skills step by step—zero guesswork."
+    },
+    {
+      badge: "STEP 2 OF 3",
+      icon: "⏱️",
+      title: "Voice-Coached Hold Timers",
+      text: "Hit Start and train hands-free. Built-in voice cues count down your holds, transitions, and rest intervals automatically."
+    },
+    {
+      badge: "STEP 3 OF 3",
+      icon: "📐",
+      title: "Zero Ugly Reps Form Guides",
+      text: "Tap ⓘ How To on any drill to view its biomechanical alignment diagram and form cues before your set."
+    }
+  ];
+  let idx = 0;
+
+  function renderSlide() {
+    const s = slides[idx];
+    document.getElementById("jhObBadge").textContent = s.badge;
+    document.getElementById("jhObIcon").textContent = s.icon;
+    document.getElementById("jhObTitle").textContent = s.title;
+    document.getElementById("jhObText").textContent = s.text;
+    document.getElementById("jhObNextBtn").textContent = idx === slides.length - 1 ? "Let's Train" : "Next →";
+    for (let i = 0; i < slides.length; i++) {
+      const dot = document.getElementById("jhDot" + i);
+      dot.style.width = i === idx ? "20px" : "6px";
+      dot.style.background = i === idx ? "#3B82F6" : "#374151";
+    }
+  }
+
+  window.nextJhOnboarding = function() {
+    if (idx < slides.length - 1) {
+      idx++;
+      renderSlide();
+    } else {
+      window.closeJhOnboarding();
+    }
+  };
+
+  window.closeJhOnboarding = function() {
+    localStorage.setItem("jh_onboarded_v1", "1");
+    const m = document.getElementById("jhOnboardingModal");
+    if (m) m.style.display = "none";
+  };
+
+  window.openJhOnboarding = function() {
+    idx = 0;
+    renderSlide();
+    const m = document.getElementById("jhOnboardingModal");
+    if (m) m.style.display = "flex";
+  };
+  let seen = false;
+  try { seen = !!localStorage.getItem("jh_onboarded_v1"); } catch (e) {}
+  if (!seen) {
+    setTimeout(window.openJhOnboarding, 350);
+  }
+})();
+</script>
+<script>
+window.exportJhBackup = function() {
+  try {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k) data[k] = localStorage.getItem(k);
+    }
+    const blob = new Blob([JSON.stringify({ app: "JUST_HOLD", date: new Date().toISOString(), data }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "justhold-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } catch (e) {
+    alert("Could not export backup on this browser.");
+  }
+};
+
+window.importJhBackup = function(ev) {
+  const file = ev.target && ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      const store = parsed && parsed.data ? parsed.data : parsed;
+      if (!store || typeof store !== "object") throw new Error("Invalid file");
+      Object.keys(store).forEach(k => localStorage.setItem(k, String(store[k])));
+      alert("Progress restored! Reloading app...");
+      location.reload();
+    } catch (err) {
+      alert("Invalid backup file. Please select a valid JUST HOLD .json backup.");
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = "";
+};
+</script>
+
+<script src="exercises-diagrams.js?v=6"></script>
 </body>
 </html>
+
