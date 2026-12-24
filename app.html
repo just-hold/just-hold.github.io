@@ -147,7 +147,7 @@
   .ex-row:last-child { margin-bottom: 0; }
   .ex-row.done { opacity: 0.62; }
   .ex-row.active-step { border-color: var(--gold-light); background: rgba(245, 158, 11, 0.12); }
-  .ex-check { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--border-strong); background: var(--surface); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: transparent; font-size: 0.82rem; font-weight: 900; }
+   .ex-check { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--border-strong); background: var(--surface); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: transparent; font-size: 0.82rem; font-weight: 900; cursor: pointer; }
   .ex-row.done .ex-check { background: var(--green); border-color: var(--green); color: #ffffff; }
   .ex-body { flex: 1; min-width: 0; }
   .ex-name { font-size: 0.93rem; font-weight: 700; color: var(--text); }
@@ -155,43 +155,43 @@
   .train-footer-actions { display: flex; gap: 10px; margin-top: 8px; }
   .btn-secondary { background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text); border-radius: 12px; padding: 11px 14px; font-size: 0.84rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   .btn-complete-day { flex: 1; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); border-radius: 12px; padding: 11px 14px; font-size: 0.86rem; font-weight: 800; cursor: pointer; }
-/* END PART 2 */
-  /* Floating Top-Right Timer Card */
+
+  .timer-backdrop { display: none !important; }
   #timerFloat {
-    position: fixed; top: 66px; right: 12px; width: min(335px, calc(100vw - 24px));
-    max-height: calc(100vh - 144px); overflow-y: auto; z-index: 60;
+    position: fixed; top: 68px; right: 10px; width: min(248px, calc(100vw - 24px));
+    max-height: calc(100vh - 142px); overflow-y: auto; z-index: 60;
     background: rgba(13, 19, 32, 0.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border: 1.5px solid var(--blue-border); border-radius: 18px; padding: 12px;
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.82), 0 0 24px rgba(59, 130, 246, 0.18); display: none;
+    border: 1.5px solid var(--blue-border); border-radius: 18px; padding: 10px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85), 0 0 24px rgba(59, 130, 246, 0.18); display: none;
   }
   body.light-theme #timerFloat { background: rgba(255, 255, 255, 0.97); }
   #timerFloat.open { display: block; animation: popIn 0.18s ease; }
   @keyframes popIn { from { opacity: 0; transform: scale(0.96) translateY(-6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-  .tf-header { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .gif-stage { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 13px; overflow: hidden; background: #070a10; border: 1px solid var(--border-strong); cursor: pointer; }
+  .tf-header { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gif-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #070a10; border: 1px solid var(--border-strong); cursor: pointer; }
   .gif-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .gif-fallback { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at center, #131b2e 0%, #05070c 100%); color: #ffffff; text-align: center; padding: 16px; }
+  .gif-fallback { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at center, #131b2e 0%, #05070c 100%); color: #ffffff; text-align: center; padding: 12px; }
   .gif-fallback.show { display: flex; }
-  .gif-fallback-title { font-size: 0.84rem; font-weight: 900; letter-spacing: 0.14em; color: var(--gold-light); }
-  .gif-fallback-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; }
-  .cue-pill { position: absolute; right: 9px; bottom: 9px; background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(8px); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 4px 10px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.05em; }
-  .cue-drawer { display: none; margin-top: 8px; padding: 9px 11px; border-radius: 11px; background: var(--surface-2); border: 1px solid var(--gold-border); font-size: 0.78rem; color: var(--text); }
+  .gif-fallback-title { font-size: 0.78rem; font-weight: 900; letter-spacing: 0.14em; color: var(--gold-light); }
+  .gif-fallback-sub { font-size: 0.66rem; color: var(--text-muted); margin-top: 3px; }
+  .cue-pill { position: absolute; right: 7px; bottom: 7px; background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(8px); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 3px 8px; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.05em; }
+  .cue-drawer { display: none; margin-top: 7px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--gold-border); font-size: 0.74rem; color: var(--text); }
   .cue-drawer.open { display: block; }
-  .ring-wrap { position: relative; width: 130px; height: 130px; margin: 9px auto 7px; display: flex; align-items: center; justify-content: center; }
-  .ring-svg { width: 130px; height: 130px; transform: rotate(-90deg); }
+  .ring-wrap { position: relative; width: 106px; height: 106px; margin: 7px auto 5px; display: flex; align-items: center; justify-content: center; }
+  .ring-svg { width: 106px; height: 106px; transform: rotate(-90deg); }
   .ring-track { fill: none; stroke: rgba(148, 163, 184, 0.16); stroke-width: 9; }
   .ring-prog { fill: none; stroke: var(--gold); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 351.86; stroke-dashoffset: 0; transition: stroke-dashoffset 0.25s linear, stroke 0.2s ease; }
   .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
-  .ring-time { font-size: 1.46rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .ring-phase { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; }
-  .tf-nudge-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; }
-  .nudge-btn { background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text-muted); border-radius: 8px; padding: 3px 10px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-  .tf-btn-main { width: 100%; padding: 10px; border-radius: 11px; border: 1px solid var(--gold-border); background: var(--gold-bg); color: var(--gold-light); font-size: 0.88rem; font-weight: 800; cursor: pointer; margin-bottom: 7px; }
-  .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 7px; }
-  .tf-btn { padding: 9px 8px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .ring-time { font-size: 1.24rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .ring-phase { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; }
+  .tf-nudge-row { display: flex; justify-content: center; gap: 6px; margin-bottom: 6px; }
+  .nudge-btn { background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--text-muted); border-radius: 8px; padding: 2px 8px; font-size: 0.68rem; font-weight: 700; cursor: pointer; }
+  .tf-btn-main { width: 100%; padding: 8px; border-radius: 10px; border: 1px solid var(--gold-border); background: var(--gold-bg); color: var(--gold-light); font-size: 0.82rem; font-weight: 800; cursor: pointer; margin-bottom: 6px; }
+  .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+  .tf-btn { padding: 7px 6px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font-size: 0.76rem; font-weight: 700; cursor: pointer; }
   .tf-btn.next { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
   .tf-btn.quit { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
-  .tf-audio-btn { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+  .tf-audio-btn { width: 100%; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-size: 0.72rem; font-weight: 600; cursor: pointer; }
 
   /* Progress Tab, PR Form & Aligned Backup Card */
   .prog-hero-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
@@ -433,8 +433,8 @@
         </div>
       </div>
       <button class="btn-export" style="width:100%;" onclick="savePersonalBest()">Save Personal Best</button>
-      <div class="status-msg" id="prStatusMsg" role="status" aria-live="polite"></div>
-      <div id="prList" style="margin-top:8px;"></div>
+      <div class="status-msg" id="prStatusMsg" role="alert" aria-live="assertive"></div>
+   <div id="prList" style="margin-top:8px;"></div>
     </div>
 
     <div class="card">
@@ -456,6 +456,7 @@
 </main>
 <!-- END PART 5 -->
 <!-- FLOATING TIMER CARD -->
+  <div class="timer-backdrop" id="timerBackdrop" onclick="closeTimer()"></div>
 <aside id="timerFloat" aria-label="Workout Timer">
   <div class="tf-header" id="tfTitle">WARM-UP (SET 1/1)</div>
   <div class="gif-stage" onclick="toggleCueDrawer()">
@@ -1631,7 +1632,9 @@ function renderBlockList(elId, list, sessionKey, offset) {
     const isCurrent = document.getElementById("timerFloat").classList.contains("open") && timer.idx === stepIdx;
     return `
       <div class="ex-row ${isDone ? "done" : ""} ${isCurrent ? "active-step" : ""}" onclick="launchStepTimer(${stepIdx})">
-        <div class="ex-check" onclick="event.stopPropagation(); toggleStepCheck('${ck}')">&#10003;</div>
+        <div class="ex-check" role="checkbox" tabindex="0" aria-checked="${isDone}" aria-label="Mark ${ex.name} complete"
+             onclick="event.stopPropagation(); toggleStepCheck('${ck}')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();toggleStepCheck('${ck}');}">${isDone ? "&#10003;" : ""}</div>
         <div class="ex-body">
           <div class="ex-name">${ex.name}</div>
           <div class="ex-rx">${formatRx(ex)}</div>
@@ -1655,7 +1658,7 @@ function buildFlatSteps() {
   return all;
 }
 
-function startFullWorkout() { switchView("train"); launchStepTimer(0); }
+function startFullWorkout() { switchView("train"); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function openTimerFromCurrent() { launchStepTimer(timer.idx || 0); }
 
 function launchStepTimer(idx) {
@@ -1664,9 +1667,12 @@ function launchStepTimer(idx) {
   timer.idx = Math.max(0, Math.min(timer.steps.length - 1, idx));
   timer.set = 1;
   setupPhase("ready");
+  document.getElementById("timerBackdrop").classList.add("open");
   document.getElementById("timerFloat").classList.add("open");
   renderAll();
 }
+// END CHUNK
+
 
 function setupPhase(phase) {
   clearInterval(timer.interval);
@@ -1782,12 +1788,18 @@ function stepTimer(dir, autoStart) {
   if (autoStart) toggleTimerRun();
 }
 
-function closeTimer() {
+function closeTimer(skipConfirm) {
+  if (!skipConfirm && timer.running) {
+    if (!confirm("A hold or rest timer is currently running. Quit workout timer?")) return;
+  }
   clearInterval(timer.interval);
   timer.running = false;
+  document.getElementById("timerBackdrop").classList.remove("open");
   document.getElementById("timerFloat").classList.remove("open");
   renderAll();
 }
+// END CHUNK
+
 
 function cycleAudioMode() {
   const modes = ["both", "beep", "mute"];
@@ -1905,11 +1917,17 @@ function savePersonalBest() {
   const msgEl = document.getElementById("prStatusMsg");
   const exercise = exInput.value.trim();
   const value = valInput.value.trim();
+
+  exInput.classList.toggle("input-err", !exercise);
+  valInput.classList.toggle("input-err", !value);
+
   if (!exercise || !value) {
     msgEl.className = "status-msg err";
     msgEl.textContent = "Please enter both an exercise name and your best hold or reps.";
+    (!exercise ? exInput : valInput).focus();
     return;
   }
+
   state.prs.unshift({ exercise, value, date: new Date().toISOString().slice(0, 10) });
   exInput.value = "";
   valInput.value = "";
@@ -1918,6 +1936,8 @@ function savePersonalBest() {
   saveState();
   renderProgressView();
 }
+// END CHUNK
+
 
 function deletePr(idx) { state.prs.splice(idx, 1); saveState(); renderProgressView(); }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'justhold-v8';
+const CACHE_NAME = 'justhold-v9';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -60,3 +60,4 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
