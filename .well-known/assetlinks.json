@@ -1,8 +1,12 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.just_hold.twa",
-        "sha256_cert_fingerprints": ["94:A7:19:39:07:A2:0B:9A:5C:F7:20:C7:F2:9A:1C:0E:F3:D5:41:0F:2F:70:89:27:45:2E:A1:CC:8C:33:5F:0E"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.just_hold.twa",
+      "sha256_cert_fingerprints": [
+        "5D:95:91:55:73:6B:5F:A0:88:CD:73:B9:9D:5D:18:89:4E:81:B3:BD:D7:E9:D5:D3:C6:CF:53:20:8B:02:E0:81"
+      ]
+    }
+  }
+]
