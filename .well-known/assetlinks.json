@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "io.github.just_hold.twa",
       "sha256_cert_fingerprints": [
-        "5D:95:91:55:73:6B:5F:A0:88:CD:73:B9:9D:5D:18:89:4E:81:B3:BD:D7:E9:D5:D3:C6:CF:53:20:8B:02:E0:81"
+        "5D:95:91:55:73:6B:5F:A0:88:CD:73:B9:9D:5D:18:89:4E:81:B3:BD:D7:E9:D5:D3:C6:CF:53:20:8B:02:E0:81",
+        "09:54:84:32:1C:9F:76:F5:0C:59:5B:E1:1A:96:B1:69:4E:2E:79:AE:F9:F9:08:60:EE:32:44:20:2D:11:43:5D"
       ]
     }
   }
